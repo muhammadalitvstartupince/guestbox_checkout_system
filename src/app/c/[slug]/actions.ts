@@ -869,6 +869,19 @@ export async function completeCheckout(
     });
     await logOrderEvent(order.id, zohoResult.success ? "zoho_synced" : "zoho_failed", zohoResult.success ? undefined : zohoResult.error);
 
+    if (!zohoResult.success) {
+      const slackUrl = process.env.SLACK_ERROR_NOTIFICATION_WEBHOOK_URL;
+      if (slackUrl) {
+        fetch(slackUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text: `<!channel> *Zoho Invoice Sync Failed*\nOrder: ${order.id}\nCustomer: ${order.firstName} ${order.lastName} (${order.email})\nError: ${zohoResult.error ?? "Unknown error"}`,
+          }),
+        }).catch(() => {});
+      }
+    }
+
     const emailSettings = await getEmailSettings();
 
     // Resolve billing plan / tier for internal email
