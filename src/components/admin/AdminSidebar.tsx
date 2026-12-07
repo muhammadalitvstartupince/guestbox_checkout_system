@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
-import { LayoutDashboard, ShoppingBag, LayoutTemplate, Puzzle, Tag, Zap, MessageCircle, Mail, Users, Bell, Truck, Bot, MessageSquare, FileText, Receipt } from "lucide-react";
+import { LayoutDashboard, ShoppingBag, LayoutTemplate, Puzzle, Tag, Zap, MessageCircle, Mail, Users, Bell, Truck, Bot, MessageSquare, FileText, Receipt, AlertTriangle } from "lucide-react";
 
 interface NavItem {
   href: string;
@@ -121,6 +121,14 @@ const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
         icon: Receipt,
         iconBg: "bg-emerald-50 dark:bg-emerald-500/10",
         iconColor: "text-emerald-600 dark:text-emerald-400",
+        adminOnly: true,
+      },
+      {
+        href: "/admin/settings/notifications",
+        label: "Error Notifications",
+        icon: AlertTriangle,
+        iconBg: "bg-red-50 dark:bg-red-500/10",
+        iconColor: "text-red-600 dark:text-red-400",
         adminOnly: true,
       },
       {
