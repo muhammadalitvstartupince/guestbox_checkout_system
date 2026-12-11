@@ -181,14 +181,20 @@ function formatMessage(text: string) {
   }
 
   function parseInline(str: string): React.ReactNode {
-    // Handle **bold** and [text](url) links
-    const parts = str.split(/(\*\*.*?\*\*|\[.*?\]\(.*?\))/g);
+    // Handle **bold**, [text](url) links, and bare video URLs
+    const parts = str.split(/(\*\*.*?\*\*|\[.*?\]\(.*?\)|https?:\/\/\S+\.mp4\b)/g);
     if (parts.length === 1) return str;
     return parts.map((part, i) => {
       const boldMatch = part.match(/^\*\*(.*?)\*\*$/);
       if (boldMatch) return <strong key={i}>{boldMatch[1]}</strong>;
       const linkMatch = part.match(/^\[(.*?)\]\((.*?)\)$/);
-      if (linkMatch) return <a key={i} href={linkMatch[2]} target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-600 underline hover:text-cyan-700">{linkMatch[1]}</a>;
+      if (linkMatch) {
+        // Render video links as inline player
+        if (/\.mp4$/i.test(linkMatch[2])) return <video key={i} src={linkMatch[2]} controls playsInline className="mt-2 w-full rounded-lg" />;
+        return <a key={i} href={linkMatch[2]} target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-600 underline hover:text-cyan-700">{linkMatch[1]}</a>;
+      }
+      // Bare .mp4 URL
+      if (/^https?:\/\/\S+\.mp4$/i.test(part)) return <video key={i} src={part} controls playsInline className="mt-2 w-full rounded-lg" />;
       return part;
     });
   }
@@ -418,7 +424,16 @@ export function ChatWidget({ checkoutPageId, checkoutContext, embedded = false, 
   }
 
   async function sendMessage(text: string) {
-    if (!text || !conversationId || sending) return;
+    if (!text || sending) return;
+
+    // Lazily create conversation if user types before clicking a guided button
+    let cid = conversationId;
+    if (!cid) {
+      cid = await ensureConversation();
+      if (!cid) return;
+    }
+    // Exit guided mode so the AI takes over
+    if (guidedStep && guidedStep !== "done") setGuidedStep("done");
 
     if (text === "__schedule_demo__") {
       window.open("https://guestbox.tv/schedule-live-demo", "_blank", "noopener");
@@ -443,7 +458,7 @@ export function ChatWidget({ checkoutPageId, checkoutContext, embedded = false, 
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          conversationId,
+          conversationId: cid,
           message: text,
           checkoutContext,
           formState: (() => {
