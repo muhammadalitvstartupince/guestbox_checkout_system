@@ -416,6 +416,10 @@ export function CheckoutForm({ checkoutPage, landingUrl, activePromotion = null,
       setPromoCheck({ status: "invalid", message: "Enter a promo code." });
       return;
     }
+    if (isPromoActive && activePromotion.promoCode.toUpperCase() === code.toUpperCase()) {
+      setPromoCheck({ status: "invalid", message: "This promo is already applied to your order." });
+      return;
+    }
     setPromoCheck({ status: "checking" });
     const result = await checkPromoCode(checkoutPage.slug, code);
     setPromoCheck({
@@ -438,6 +442,8 @@ export function CheckoutForm({ checkoutPage, landingUrl, activePromotion = null,
     const urlPromo = searchParams.get("promo");
     if (urlPromo && !promoAutoApplied.current) {
       promoAutoApplied.current = true;
+      // Skip if URL promo matches the already-applied page promotion
+      if (isPromoActive && activePromotion.promoCode.toUpperCase() === urlPromo.trim().toUpperCase()) return;
       setPaymentForm((f) => ({ ...f, promoCode: urlPromo }));
       // Auto-validate
       setPromoCheck({ status: "checking" });

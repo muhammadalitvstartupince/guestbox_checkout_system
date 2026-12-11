@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { X, Send, Loader2, Package, DollarSign, ShoppingCart, Tv, Monitor, Home, Building2, Hotel, Award, Gem, Crown, CalendarDays, Banknote, Check, XCircle, CreditCard, PencilLine, MapPin, Truck, ClipboardList, ThumbsUp, ArrowRight, RefreshCw, Hash, ChevronDown, ChevronUp } from "lucide-react";
+import { X, Send, Loader2, Package, DollarSign, ShoppingCart, Tv, Monitor, Home, Building2, Hotel, Award, Gem, Crown, CalendarDays, Banknote, Check, XCircle, CreditCard, PencilLine, MapPin, Truck, ClipboardList, ThumbsUp, ArrowRight, RefreshCw, Hash, ChevronDown, ChevronUp, Play } from "lucide-react";
+import { CldVideoPlayer } from "next-cloudinary";
+import "next-cloudinary/dist/cld-video-player.css";
 import { getChatBridge, setChatConversationId } from "@/components/checkout/ChatBridge";
 import { PhoneNumberField } from "@/components/checkout/PhoneNumberField";
 import { DEFAULT_COUNTRY_CODE } from "@/lib/checkout/countries";
@@ -258,6 +260,8 @@ function executeToolCalls(toolCalls: ToolCall[]) {
   }
 }
 
+const DEMO_VIDEO_PUBLIC_ID = "GuestBox_Demo_Summary_with_EN_only";
+
 export function ChatWidget({ checkoutPageId, checkoutContext, embedded = false, leadGateEnabled = true }: { checkoutPageId: string; checkoutContext?: CheckoutContext; embedded?: boolean; leadGateEnabled?: boolean }) {
   const [open, setOpen] = useState(embedded);
   const [conversationId, setConversationId] = useState<string | null>(null);
@@ -269,6 +273,7 @@ export function ChatWidget({ checkoutPageId, checkoutContext, embedded = false, 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const [showBubbleMsg, setShowBubbleMsg] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
 
   // Guided flow state (when lead gate is off)
   type GuidedStep = "properties" | "properties-picker" | "tvs" | "tvs-input" | "summary" | "form-personal" | "form-address" | "form-billing" | "form-payment" | "form-final" | "done";
@@ -314,7 +319,7 @@ export function ChatWidget({ checkoutPageId, checkoutContext, embedded = false, 
     if (el) el.scrollTop = el.scrollHeight;
   }, []);
 
-  useEffect(() => { scrollToBottom(); }, [messages, scrollToBottom]);
+  useEffect(() => { scrollToBottom(); }, [messages, videoOpen, scrollToBottom]);
   useEffect(() => { if (open && conversationId) inputRef.current?.focus(); }, [open, conversationId]);
 
   // Show guided greeting immediately but defer conversation creation until first interaction
@@ -676,11 +681,38 @@ export function ChatWidget({ checkoutPageId, checkoutContext, embedded = false, 
     if (guidedStep === "properties") {
       return (
         <div className="mt-3 flex flex-col gap-2 px-2">
+          {videoOpen && (
+            <div className="overflow-hidden rounded-xl border border-cyan-500/30 bg-[#0c2d48]">
+              <div className="flex items-center justify-between px-3 py-2">
+                <span className="text-xs font-semibold text-white">GuestBox Demo</span>
+                <button type="button" onClick={() => setVideoOpen(false)} className="rounded p-0.5 text-white/60 hover:bg-white/10 hover:text-white" aria-label="Close video">
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <CldVideoPlayer
+                src={DEMO_VIDEO_PUBLIC_ID}
+                width={480}
+                height={270}
+                autoplay={true}
+                muted={false}
+                controls
+                loop={false}
+                transformation={{ quality: "auto", fetch_format: "auto" }}
+                className="w-full"
+              />
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
             <button type="button" onClick={() => handleGuidedAction("1-property")} className={btnClass}><Home className="h-4 w-4 text-cyan-400 lg:h-5 lg:w-5" /> 1 Property</button>
             <button type="button" onClick={() => handleGuidedAction("multiple")} className={btnClass}><Building2 className="h-4 w-4 text-cyan-400 lg:h-5 lg:w-5" /> Multiple Properties</button>
           </div>
-          <button type="button" onClick={handleTalkToHuman} className="mt-1 text-center text-sm text-white/50 underline hover:text-white/70">Talk to a human</button>
+          <div className="mt-1 flex items-center justify-center gap-3">
+            <button type="button" onClick={() => setVideoOpen(v => !v)} className="inline-flex items-center gap-1 text-sm text-cyan-400 underline hover:text-cyan-300">
+              <Play className="h-3.5 w-3.5 fill-current" /> {videoOpen ? "Hide Video" : "Watch Demo"}
+            </button>
+            <span className="text-white/20">|</span>
+            <button type="button" onClick={handleTalkToHuman} className="text-sm text-white/50 underline hover:text-white/70">Talk to a human</button>
+          </div>
         </div>
       );
     }
