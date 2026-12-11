@@ -3,6 +3,7 @@ import { verifyAdminSession } from "@/lib/auth/dal";
 import { prisma } from "@/lib/db/client";
 import { OrderStatusBadge } from "@/components/admin/OrderStatusBadge";
 import { OrderStatus } from "@/lib/generated/prisma/enums";
+import type { OrderWhereInput } from "@/lib/generated/prisma/models/Order";
 import { OrderFilters } from "./OrderFilters";
 
 const PAGE_SIZE = 50;
@@ -60,7 +61,7 @@ export default async function AdminOrdersPage({
   const page = Math.max(1, parseInt(params.page ?? "1", 10) || 1);
 
   // Build filter where clause
-  const where: Parameters<typeof prisma.order.findMany>[0]["where"] = {};
+  const where: OrderWhereInput = {};
 
   const dateRange = resolveDateRange(params.range, params.from, params.to);
   if (dateRange) where.createdAt = dateRange;
