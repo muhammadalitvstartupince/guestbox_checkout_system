@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { LogOut } from "lucide-react";
 import { logout } from "@/app/(main)/admin/actions";
 import { ThemeToggle } from "@/components/admin/ThemeToggle";
+import { OrderSearchDropdown } from "@/components/admin/OrderSearchDropdown";
 
 const TITLES: { prefix: string; title: string }[] = [
   { prefix: "/admin/invoices", title: "Invoices" },
@@ -37,6 +38,7 @@ export function AdminTopbar({ name, email }: { name: string; email: string }) {
       <h1 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{titleFor(pathname)}</h1>
 
       <div className="flex items-center gap-4">
+        <OrderSearchDropdown />
         <ThemeToggle />
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">
