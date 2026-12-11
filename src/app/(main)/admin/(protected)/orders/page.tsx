@@ -2,6 +2,8 @@ import Link from "next/link";
 import { verifyAdminSession } from "@/lib/auth/dal";
 import { prisma } from "@/lib/db/client";
 import { OrderStatusBadge } from "@/components/admin/OrderStatusBadge";
+import { OrderStatus } from "@/lib/generated/prisma/enums";
+import { OrderFilters } from "./OrderFilters";
 
 const PAGE_SIZE = 50;
 
@@ -10,30 +12,84 @@ function formatCents(cents: number | null) {
   return `$${(cents / 100).toFixed(2)}`;
 }
 
+function buildQs(params: Record<string, string | undefined>) {
+  const entries = Object.entries(params).filter(([, v]) => v);
+  return entries.length ? "?" + new URLSearchParams(entries as [string, string][]).toString() : "";
+}
+
+/** Resolve date range preset to from/to dates */
+function resolveDateRange(range?: string, from?: string, to?: string) {
+  if (range === "custom") {
+    return {
+      gte: from ? new Date(from + "T00:00:00Z") : undefined,
+      lte: to ? new Date(to + "T23:59:59Z") : undefined,
+    };
+  }
+  if (!range) return undefined;
+  const now = new Date();
+  const startOfToday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const offsets: Record<string, number> = {
+    today: 0,
+    "7d": 7,
+    "30d": 30,
+    "6m": 183,
+    "1y": 365,
+  };
+  const days = offsets[range];
+  if (days === undefined) return undefined;
+  const gte = new Date(startOfToday);
+  gte.setUTCDate(gte.getUTCDate() - days);
+  return { gte };
+}
+
 export default async function AdminOrdersPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{
+    page?: string;
+    range?: string;
+    from?: string;
+    to?: string;
+    product?: string;
+    status?: string;
+  }>;
 }) {
   await verifyAdminSession();
 
   const params = await searchParams;
   const page = Math.max(1, parseInt(params.page ?? "1", 10) || 1);
 
-  const [orders, totalCount] = await Promise.all([
+  // Build filter where clause
+  const where: Parameters<typeof prisma.order.findMany>[0]["where"] = {};
+
+  const dateRange = resolveDateRange(params.range, params.from, params.to);
+  if (dateRange) where.createdAt = dateRange;
+  if (params.product) where.checkoutPageId = params.product;
+  if (params.status && Object.values(OrderStatus).includes(params.status as OrderStatus)) {
+    where.status = params.status as OrderStatus;
+  }
+
+  const [orders, totalCount, checkoutPages] = await Promise.all([
     prisma.order.findMany({
+      where,
       orderBy: { createdAt: "desc" },
       skip: (page - 1) * PAGE_SIZE,
       take: PAGE_SIZE,
       include: { checkoutPage: { select: { title: true } } },
     }),
-    prisma.order.count(),
+    prisma.order.count({ where }),
+    prisma.checkoutPage.findMany({
+      select: { id: true, title: true },
+      orderBy: { title: "asc" },
+    }),
   ]);
 
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
 
   return (
     <div>
+      <OrderFilters checkoutPages={checkoutPages} />
+
       <div className="overflow-x-auto rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <table className="w-full min-w-[800px] text-left text-sm">
           <thead>
@@ -98,7 +154,7 @@ export default async function AdminOrdersPage({
           <div className="flex items-center gap-2">
             {page > 1 ? (
               <Link
-                href={`/admin/orders?page=${page - 1}`}
+                href={`/admin/orders${buildQs({ ...params, page: String(page - 1) })}`}
                 className="rounded-lg border border-zinc-200 px-3 py-1.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 Previous
@@ -113,7 +169,7 @@ export default async function AdminOrdersPage({
             </span>
             {page < totalPages ? (
               <Link
-                href={`/admin/orders?page=${page + 1}`}
+                href={`/admin/orders${buildQs({ ...params, page: String(page + 1) })}`}
                 className="rounded-lg border border-zinc-200 px-3 py-1.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 Next
