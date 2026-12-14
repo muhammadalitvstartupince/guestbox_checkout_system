@@ -52,13 +52,14 @@ export default async function OAuthAuthorizePage({ searchParams }: Props) {
     );
   }
 
-  const safeParams = new URLSearchParams();
-  safeParams.set("client_id", client_id);
-  safeParams.set("redirect_uri", redirect_uri);
-  safeParams.set("response_type", "code");
-  safeParams.set("code_challenge", code_challenge);
-  if (params.code_challenge_method) safeParams.set("code_challenge_method", params.code_challenge_method);
-  if (state) safeParams.set("state", state);
+  const sp = new URLSearchParams();
+  sp.set("client_id", client_id);
+  sp.set("redirect_uri", redirect_uri);
+  sp.set("response_type", "code");
+  sp.set("code_challenge", code_challenge);
+  if (params.code_challenge_method) sp.set("code_challenge_method", params.code_challenge_method);
+  if (state) sp.set("state", state);
+  const safeQuery = sp.toString();
 
   async function handleLogin(formData: FormData) {
     "use server";
@@ -73,7 +74,7 @@ export default async function OAuthAuthorizePage({ searchParams }: Props) {
     const password = formData.get("password") as string;
 
     if (!email || !password) {
-      redirect(`/oauth/authorize?${safeParams.toString()}&error=missing_fields`);
+      redirect(`/oauth/authorize?${safeQuery}&error=missing_fields`);
     }
 
     const admin = await prisma.adminUser.findUnique({ where: { email } });
@@ -81,7 +82,7 @@ export default async function OAuthAuthorizePage({ searchParams }: Props) {
 
     if (!admin || !valid || admin.role !== "admin") {
       await logPasswordAttempt(email, false, admin?.id, meta);
-      redirect(`/oauth/authorize?${safeParams.toString()}&error=invalid_credentials`);
+      redirect(`/oauth/authorize?${safeQuery}&error=invalid_credentials`);
     }
 
     await logPasswordAttempt(admin.email, true, admin.id, meta);
@@ -93,10 +94,10 @@ export default async function OAuthAuthorizePage({ searchParams }: Props) {
     );
 
     if (!result.success) {
-      redirect(`/oauth/authorize?${safeParams.toString()}&error=email_failed`);
+      redirect(`/oauth/authorize?${safeQuery}&error=email_failed`);
     }
 
-    redirect(`/oauth/authorize/verify?${safeParams.toString()}`);
+    redirect(`/oauth/authorize/verify?${safeQuery}`);
   }
 
   const errorParam = params.error;
