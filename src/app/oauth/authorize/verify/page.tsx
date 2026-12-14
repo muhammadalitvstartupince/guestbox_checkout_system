@@ -30,7 +30,7 @@ export default async function OAuthVerifyPage({ searchParams }: Props) {
     );
   }
 
-  const client = getClient(client_id);
+  const client = await getClient(client_id);
   if (!client || !clientOwnsRedirectUri(client, redirect_uri)) {
     return (
       <div className="max-w-sm text-center">

@@ -27,7 +27,7 @@ export async function POST(req: Request) {
       return Response.json({ error: "redirect_uris is required" }, { status: 400 });
     }
 
-    const client = registerClient({
+    const client = await registerClient({
       redirect_uris,
       client_name: typeof body.client_name === "string" ? body.client_name.slice(0, 200) : undefined,
     });

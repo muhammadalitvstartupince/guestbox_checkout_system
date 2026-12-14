@@ -202,6 +202,11 @@ export type InvoiceLineItem = Prisma.InvoiceLineItemModel
  */
 export type InvoiceEvent = Prisma.InvoiceEventModel
 /**
+ * Model OAuthClient
+ * 
+ */
+export type OAuthClient = Prisma.OAuthClientModel
+/**
  * Model McpApiKey
  * 
  */

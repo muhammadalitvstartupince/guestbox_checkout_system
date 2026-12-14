@@ -83,6 +83,7 @@ export const ModelName = {
   Invoice: 'Invoice',
   InvoiceLineItem: 'InvoiceLineItem',
   InvoiceEvent: 'InvoiceEvent',
+  OAuthClient: 'OAuthClient',
   McpApiKey: 'McpApiKey',
   McpAccessLog: 'McpAccessLog',
   AdminLoginLog: 'AdminLoginLog'
@@ -656,6 +657,17 @@ export const InvoiceEventScalarFieldEnum = {
 } as const
 
 export type InvoiceEventScalarFieldEnum = (typeof InvoiceEventScalarFieldEnum)[keyof typeof InvoiceEventScalarFieldEnum]
+
+
+export const OAuthClientScalarFieldEnum = {
+  id: 'id',
+  clientSecretHash: 'clientSecretHash',
+  redirectUris: 'redirectUris',
+  clientName: 'clientName',
+  createdAt: 'createdAt'
+} as const
+
+export type OAuthClientScalarFieldEnum = (typeof OAuthClientScalarFieldEnum)[keyof typeof OAuthClientScalarFieldEnum]
 
 
 export const McpApiKeyScalarFieldEnum = {

@@ -893,6 +893,16 @@ model InvoiceEvent {
 // MCP (Model Context Protocol) — API key auth for external AI clients
 // ---------------------------------------------------------------------------
 
+model OAuthClient {
+  id               String   @id @default(uuid()) @db.Uuid
+  clientSecretHash String   @map("client_secret_hash")
+  redirectUris     String[] @map("redirect_uris")
+  clientName       String?  @map("client_name")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  @@map("oauth_clients")
+}
+
 model McpApiKey {
   id          String    @id @default(uuid()) @db.Uuid
   adminUserId String    @map("admin_user_id") @db.Uuid

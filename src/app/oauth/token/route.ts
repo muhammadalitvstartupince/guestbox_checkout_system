@@ -32,7 +32,7 @@ export async function POST(req: Request) {
   }
 
   // Verify client exists
-  const client = getClient(client_id);
+  const client = await getClient(client_id);
   if (!client) {
     return Response.json({ error: "invalid_client" }, { status: 401 });
   }
