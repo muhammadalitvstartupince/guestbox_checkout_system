@@ -40,21 +40,22 @@ export default async function OAuthVerifyPage({ searchParams }: Props) {
     );
   }
 
-  // Build safe params for error redirect back to this page
-  const safeParams = new URLSearchParams();
-  safeParams.set("client_id", client_id);
-  safeParams.set("redirect_uri", redirect_uri);
-  safeParams.set("response_type", "code");
-  safeParams.set("code_challenge", code_challenge);
-  if (params.code_challenge_method) safeParams.set("code_challenge_method", params.code_challenge_method);
-  if (params.state) safeParams.set("state", params.state);
+  // Build safe query string — plain string so it serializes in server action closures
+  const sp = new URLSearchParams();
+  sp.set("client_id", client_id);
+  sp.set("redirect_uri", redirect_uri);
+  sp.set("response_type", "code");
+  sp.set("code_challenge", code_challenge);
+  if (params.code_challenge_method) sp.set("code_challenge_method", params.code_challenge_method);
+  if (params.state) sp.set("state", params.state);
+  const safeQuery = sp.toString();
 
   async function handleVerify(formData: FormData) {
     "use server";
 
     const code = (formData.get("code") as string)?.trim();
     if (!code || code.length !== 6) {
-      redirect(`/oauth/authorize/verify?${safeParams.toString()}&error=invalid_code`);
+      redirect(`/oauth/authorize/verify?${safeQuery}&error=invalid_code`);
     }
 
     const h = await headers();
@@ -64,12 +65,12 @@ export default async function OAuthVerifyPage({ searchParams }: Props) {
     };
     const pending = await verify2FA(code, meta);
     if (!pending) {
-      redirect(`/oauth/authorize/verify?${safeParams.toString()}&error=invalid_code`);
+      redirect(`/oauth/authorize/verify?${safeQuery}&error=invalid_code`);
     }
 
     // Verify the pending token's OAuth params match the URL params
     if (pending.oauthClientId !== client_id || pending.oauthRedirectUri !== redirect_uri) {
-      redirect(`/oauth/authorize/verify?${safeParams.toString()}&error=invalid_code`);
+      redirect(`/oauth/authorize/verify?${safeQuery}&error=invalid_code`);
     }
 
     const authCode = await createAuthCode({
@@ -92,7 +93,7 @@ export default async function OAuthVerifyPage({ searchParams }: Props) {
     <OAuthVerifyForm
       action={handleVerify}
       error={errorParam === "invalid_code" ? "Invalid or expired code. Please try again." : undefined}
-      loginUrl={`/oauth/authorize?${safeParams.toString()}`}
+      loginUrl={`/oauth/authorize?${safeQuery}`}
     />
   );
 }
