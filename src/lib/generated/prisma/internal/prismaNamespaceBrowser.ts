@@ -82,7 +82,10 @@ export const ModelName = {
   ChatMessage: 'ChatMessage',
   Invoice: 'Invoice',
   InvoiceLineItem: 'InvoiceLineItem',
-  InvoiceEvent: 'InvoiceEvent'
+  InvoiceEvent: 'InvoiceEvent',
+  McpApiKey: 'McpApiKey',
+  McpAccessLog: 'McpAccessLog',
+  AdminLoginLog: 'AdminLoginLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -653,6 +656,45 @@ export const InvoiceEventScalarFieldEnum = {
 } as const
 
 export type InvoiceEventScalarFieldEnum = (typeof InvoiceEventScalarFieldEnum)[keyof typeof InvoiceEventScalarFieldEnum]
+
+
+export const McpApiKeyScalarFieldEnum = {
+  id: 'id',
+  adminUserId: 'adminUserId',
+  keyHash: 'keyHash',
+  keyPrefix: 'keyPrefix',
+  name: 'name',
+  revokedAt: 'revokedAt',
+  lastUsedAt: 'lastUsedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type McpApiKeyScalarFieldEnum = (typeof McpApiKeyScalarFieldEnum)[keyof typeof McpApiKeyScalarFieldEnum]
+
+
+export const McpAccessLogScalarFieldEnum = {
+  id: 'id',
+  apiKeyId: 'apiKeyId',
+  tool: 'tool',
+  params: 'params',
+  createdAt: 'createdAt'
+} as const
+
+export type McpAccessLogScalarFieldEnum = (typeof McpAccessLogScalarFieldEnum)[keyof typeof McpAccessLogScalarFieldEnum]
+
+
+export const AdminLoginLogScalarFieldEnum = {
+  id: 'id',
+  adminUserId: 'adminUserId',
+  email: 'email',
+  event: 'event',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  nonce: 'nonce',
+  createdAt: 'createdAt'
+} as const
+
+export type AdminLoginLogScalarFieldEnum = (typeof AdminLoginLogScalarFieldEnum)[keyof typeof AdminLoginLogScalarFieldEnum]
 
 
 export const SortOrder = {

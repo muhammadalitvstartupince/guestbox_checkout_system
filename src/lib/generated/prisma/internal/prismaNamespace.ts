@@ -428,7 +428,10 @@ export const ModelName = {
   ChatMessage: 'ChatMessage',
   Invoice: 'Invoice',
   InvoiceLineItem: 'InvoiceLineItem',
-  InvoiceEvent: 'InvoiceEvent'
+  InvoiceEvent: 'InvoiceEvent',
+  McpApiKey: 'McpApiKey',
+  McpAccessLog: 'McpAccessLog',
+  AdminLoginLog: 'AdminLoginLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -444,7 +447,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "adminUser" | "skin" | "checkoutPage" | "priceTier" | "billingPlan" | "planTier" | "planTierPrice" | "checkoutPageLog" | "addon" | "checkoutPageAddon" | "promoCode" | "order" | "orderEvent" | "orderNote" | "orderAddon" | "cardAccessAuditLog" | "promotion" | "promotionCheckoutPage" | "emailSettings" | "shippingSettings" | "shippingPackageTier" | "shippingWeightEntry" | "liveChatSettings" | "abandonedCheckoutSettings" | "invoiceSlackSettings" | "shippingRateLog" | "chatbotSettings" | "chatConversation" | "chatMessage" | "invoice" | "invoiceLineItem" | "invoiceEvent"
+    modelProps: "adminUser" | "skin" | "checkoutPage" | "priceTier" | "billingPlan" | "planTier" | "planTierPrice" | "checkoutPageLog" | "addon" | "checkoutPageAddon" | "promoCode" | "order" | "orderEvent" | "orderNote" | "orderAddon" | "cardAccessAuditLog" | "promotion" | "promotionCheckoutPage" | "emailSettings" | "shippingSettings" | "shippingPackageTier" | "shippingWeightEntry" | "liveChatSettings" | "abandonedCheckoutSettings" | "invoiceSlackSettings" | "shippingRateLog" | "chatbotSettings" | "chatConversation" | "chatMessage" | "invoice" | "invoiceLineItem" | "invoiceEvent" | "mcpApiKey" | "mcpAccessLog" | "adminLoginLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2816,6 +2819,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    McpApiKey: {
+      payload: Prisma.$McpApiKeyPayload<ExtArgs>
+      fields: Prisma.McpApiKeyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.McpApiKeyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpApiKeyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.McpApiKeyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpApiKeyPayload>
+        }
+        findFirst: {
+          args: Prisma.McpApiKeyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpApiKeyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.McpApiKeyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpApiKeyPayload>
+        }
+        findMany: {
+          args: Prisma.McpApiKeyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpApiKeyPayload>[]
+        }
+        create: {
+          args: Prisma.McpApiKeyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpApiKeyPayload>
+        }
+        createMany: {
+          args: Prisma.McpApiKeyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.McpApiKeyCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpApiKeyPayload>[]
+        }
+        delete: {
+          args: Prisma.McpApiKeyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpApiKeyPayload>
+        }
+        update: {
+          args: Prisma.McpApiKeyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpApiKeyPayload>
+        }
+        deleteMany: {
+          args: Prisma.McpApiKeyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.McpApiKeyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.McpApiKeyUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpApiKeyPayload>[]
+        }
+        upsert: {
+          args: Prisma.McpApiKeyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpApiKeyPayload>
+        }
+        aggregate: {
+          args: Prisma.McpApiKeyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMcpApiKey>
+        }
+        groupBy: {
+          args: Prisma.McpApiKeyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.McpApiKeyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.McpApiKeyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.McpApiKeyCountAggregateOutputType> | number
+        }
+      }
+    }
+    McpAccessLog: {
+      payload: Prisma.$McpAccessLogPayload<ExtArgs>
+      fields: Prisma.McpAccessLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.McpAccessLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpAccessLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.McpAccessLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpAccessLogPayload>
+        }
+        findFirst: {
+          args: Prisma.McpAccessLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpAccessLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.McpAccessLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpAccessLogPayload>
+        }
+        findMany: {
+          args: Prisma.McpAccessLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpAccessLogPayload>[]
+        }
+        create: {
+          args: Prisma.McpAccessLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpAccessLogPayload>
+        }
+        createMany: {
+          args: Prisma.McpAccessLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.McpAccessLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpAccessLogPayload>[]
+        }
+        delete: {
+          args: Prisma.McpAccessLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpAccessLogPayload>
+        }
+        update: {
+          args: Prisma.McpAccessLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpAccessLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.McpAccessLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.McpAccessLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.McpAccessLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpAccessLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.McpAccessLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpAccessLogPayload>
+        }
+        aggregate: {
+          args: Prisma.McpAccessLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMcpAccessLog>
+        }
+        groupBy: {
+          args: Prisma.McpAccessLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.McpAccessLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.McpAccessLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.McpAccessLogCountAggregateOutputType> | number
+        }
+      }
+    }
+    AdminLoginLog: {
+      payload: Prisma.$AdminLoginLogPayload<ExtArgs>
+      fields: Prisma.AdminLoginLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AdminLoginLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AdminLoginLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginLogPayload>
+        }
+        findFirst: {
+          args: Prisma.AdminLoginLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AdminLoginLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginLogPayload>
+        }
+        findMany: {
+          args: Prisma.AdminLoginLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginLogPayload>[]
+        }
+        create: {
+          args: Prisma.AdminLoginLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginLogPayload>
+        }
+        createMany: {
+          args: Prisma.AdminLoginLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AdminLoginLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginLogPayload>[]
+        }
+        delete: {
+          args: Prisma.AdminLoginLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginLogPayload>
+        }
+        update: {
+          args: Prisma.AdminLoginLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.AdminLoginLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AdminLoginLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AdminLoginLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.AdminLoginLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminLoginLogPayload>
+        }
+        aggregate: {
+          args: Prisma.AdminLoginLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAdminLoginLog>
+        }
+        groupBy: {
+          args: Prisma.AdminLoginLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdminLoginLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AdminLoginLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdminLoginLogCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3409,6 +3634,45 @@ export const InvoiceEventScalarFieldEnum = {
 export type InvoiceEventScalarFieldEnum = (typeof InvoiceEventScalarFieldEnum)[keyof typeof InvoiceEventScalarFieldEnum]
 
 
+export const McpApiKeyScalarFieldEnum = {
+  id: 'id',
+  adminUserId: 'adminUserId',
+  keyHash: 'keyHash',
+  keyPrefix: 'keyPrefix',
+  name: 'name',
+  revokedAt: 'revokedAt',
+  lastUsedAt: 'lastUsedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type McpApiKeyScalarFieldEnum = (typeof McpApiKeyScalarFieldEnum)[keyof typeof McpApiKeyScalarFieldEnum]
+
+
+export const McpAccessLogScalarFieldEnum = {
+  id: 'id',
+  apiKeyId: 'apiKeyId',
+  tool: 'tool',
+  params: 'params',
+  createdAt: 'createdAt'
+} as const
+
+export type McpAccessLogScalarFieldEnum = (typeof McpAccessLogScalarFieldEnum)[keyof typeof McpAccessLogScalarFieldEnum]
+
+
+export const AdminLoginLogScalarFieldEnum = {
+  id: 'id',
+  adminUserId: 'adminUserId',
+  email: 'email',
+  event: 'event',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  nonce: 'nonce',
+  createdAt: 'createdAt'
+} as const
+
+export type AdminLoginLogScalarFieldEnum = (typeof AdminLoginLogScalarFieldEnum)[keyof typeof AdminLoginLogScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3918,6 +4182,9 @@ export type GlobalOmitConfig = {
   invoice?: Prisma.InvoiceOmit
   invoiceLineItem?: Prisma.InvoiceLineItemOmit
   invoiceEvent?: Prisma.InvoiceEventOmit
+  mcpApiKey?: Prisma.McpApiKeyOmit
+  mcpAccessLog?: Prisma.McpAccessLogOmit
+  adminLoginLog?: Prisma.AdminLoginLogOmit
 }
 
 /* Types for Logging */

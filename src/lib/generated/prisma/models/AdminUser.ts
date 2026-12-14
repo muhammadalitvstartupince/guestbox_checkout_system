@@ -195,6 +195,8 @@ export type AdminUserWhereInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogListRelationFilter
   orderNotes?: Prisma.OrderNoteListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
+  mcpApiKeys?: Prisma.McpApiKeyListRelationFilter
+  loginLogs?: Prisma.AdminLoginLogListRelationFilter
 }
 
 export type AdminUserOrderByWithRelationInput = {
@@ -209,6 +211,8 @@ export type AdminUserOrderByWithRelationInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogOrderByRelationAggregateInput
   orderNotes?: Prisma.OrderNoteOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
+  mcpApiKeys?: Prisma.McpApiKeyOrderByRelationAggregateInput
+  loginLogs?: Prisma.AdminLoginLogOrderByRelationAggregateInput
 }
 
 export type AdminUserWhereUniqueInput = Prisma.AtLeast<{
@@ -226,6 +230,8 @@ export type AdminUserWhereUniqueInput = Prisma.AtLeast<{
   checkoutPageLogs?: Prisma.CheckoutPageLogListRelationFilter
   orderNotes?: Prisma.OrderNoteListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
+  mcpApiKeys?: Prisma.McpApiKeyListRelationFilter
+  loginLogs?: Prisma.AdminLoginLogListRelationFilter
 }, "id" | "email">
 
 export type AdminUserOrderByWithAggregationInput = {
@@ -264,6 +270,8 @@ export type AdminUserCreateInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogCreateNestedManyWithoutAdminUserInput
   orderNotes?: Prisma.OrderNoteCreateNestedManyWithoutAdminUserInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  mcpApiKeys?: Prisma.McpApiKeyCreateNestedManyWithoutAdminUserInput
+  loginLogs?: Prisma.AdminLoginLogCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserUncheckedCreateInput = {
@@ -278,6 +286,8 @@ export type AdminUserUncheckedCreateInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedCreateNestedManyWithoutAdminUserInput
   orderNotes?: Prisma.OrderNoteUncheckedCreateNestedManyWithoutAdminUserInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedCreateNestedManyWithoutAdminUserInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserUpdateInput = {
@@ -292,6 +302,8 @@ export type AdminUserUpdateInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogUpdateManyWithoutAdminUserNestedInput
   orderNotes?: Prisma.OrderNoteUpdateManyWithoutAdminUserNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUpdateManyWithoutAdminUserNestedInput
+  loginLogs?: Prisma.AdminLoginLogUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserUncheckedUpdateInput = {
@@ -306,6 +318,8 @@ export type AdminUserUncheckedUpdateInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedUpdateManyWithoutAdminUserNestedInput
   orderNotes?: Prisma.OrderNoteUncheckedUpdateManyWithoutAdminUserNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedUpdateManyWithoutAdminUserNestedInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserCreateManyInput = {
@@ -458,6 +472,36 @@ export type AdminUserUpdateOneRequiredWithoutInvoicesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUserUpdateToOneWithWhereWithoutInvoicesInput, Prisma.AdminUserUpdateWithoutInvoicesInput>, Prisma.AdminUserUncheckedUpdateWithoutInvoicesInput>
 }
 
+export type AdminUserCreateNestedOneWithoutMcpApiKeysInput = {
+  create?: Prisma.XOR<Prisma.AdminUserCreateWithoutMcpApiKeysInput, Prisma.AdminUserUncheckedCreateWithoutMcpApiKeysInput>
+  connectOrCreate?: Prisma.AdminUserCreateOrConnectWithoutMcpApiKeysInput
+  connect?: Prisma.AdminUserWhereUniqueInput
+}
+
+export type AdminUserUpdateOneRequiredWithoutMcpApiKeysNestedInput = {
+  create?: Prisma.XOR<Prisma.AdminUserCreateWithoutMcpApiKeysInput, Prisma.AdminUserUncheckedCreateWithoutMcpApiKeysInput>
+  connectOrCreate?: Prisma.AdminUserCreateOrConnectWithoutMcpApiKeysInput
+  upsert?: Prisma.AdminUserUpsertWithoutMcpApiKeysInput
+  connect?: Prisma.AdminUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUserUpdateToOneWithWhereWithoutMcpApiKeysInput, Prisma.AdminUserUpdateWithoutMcpApiKeysInput>, Prisma.AdminUserUncheckedUpdateWithoutMcpApiKeysInput>
+}
+
+export type AdminUserCreateNestedOneWithoutLoginLogsInput = {
+  create?: Prisma.XOR<Prisma.AdminUserCreateWithoutLoginLogsInput, Prisma.AdminUserUncheckedCreateWithoutLoginLogsInput>
+  connectOrCreate?: Prisma.AdminUserCreateOrConnectWithoutLoginLogsInput
+  connect?: Prisma.AdminUserWhereUniqueInput
+}
+
+export type AdminUserUpdateOneWithoutLoginLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.AdminUserCreateWithoutLoginLogsInput, Prisma.AdminUserUncheckedCreateWithoutLoginLogsInput>
+  connectOrCreate?: Prisma.AdminUserCreateOrConnectWithoutLoginLogsInput
+  upsert?: Prisma.AdminUserUpsertWithoutLoginLogsInput
+  disconnect?: Prisma.AdminUserWhereInput | boolean
+  delete?: Prisma.AdminUserWhereInput | boolean
+  connect?: Prisma.AdminUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdminUserUpdateToOneWithWhereWithoutLoginLogsInput, Prisma.AdminUserUpdateWithoutLoginLogsInput>, Prisma.AdminUserUncheckedUpdateWithoutLoginLogsInput>
+}
+
 export type AdminUserCreateWithoutCreatedCheckoutPagesInput = {
   id?: string
   email: string
@@ -469,6 +513,8 @@ export type AdminUserCreateWithoutCreatedCheckoutPagesInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogCreateNestedManyWithoutAdminUserInput
   orderNotes?: Prisma.OrderNoteCreateNestedManyWithoutAdminUserInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  mcpApiKeys?: Prisma.McpApiKeyCreateNestedManyWithoutAdminUserInput
+  loginLogs?: Prisma.AdminLoginLogCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserUncheckedCreateWithoutCreatedCheckoutPagesInput = {
@@ -482,6 +528,8 @@ export type AdminUserUncheckedCreateWithoutCreatedCheckoutPagesInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedCreateNestedManyWithoutAdminUserInput
   orderNotes?: Prisma.OrderNoteUncheckedCreateNestedManyWithoutAdminUserInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedCreateNestedManyWithoutAdminUserInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserCreateOrConnectWithoutCreatedCheckoutPagesInput = {
@@ -511,6 +559,8 @@ export type AdminUserUpdateWithoutCreatedCheckoutPagesInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogUpdateManyWithoutAdminUserNestedInput
   orderNotes?: Prisma.OrderNoteUpdateManyWithoutAdminUserNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUpdateManyWithoutAdminUserNestedInput
+  loginLogs?: Prisma.AdminLoginLogUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserUncheckedUpdateWithoutCreatedCheckoutPagesInput = {
@@ -524,6 +574,8 @@ export type AdminUserUncheckedUpdateWithoutCreatedCheckoutPagesInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedUpdateManyWithoutAdminUserNestedInput
   orderNotes?: Prisma.OrderNoteUncheckedUpdateManyWithoutAdminUserNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedUpdateManyWithoutAdminUserNestedInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserCreateWithoutCheckoutPageLogsInput = {
@@ -537,6 +589,8 @@ export type AdminUserCreateWithoutCheckoutPageLogsInput = {
   cardAccessLogs?: Prisma.CardAccessAuditLogCreateNestedManyWithoutAdminUserInput
   orderNotes?: Prisma.OrderNoteCreateNestedManyWithoutAdminUserInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  mcpApiKeys?: Prisma.McpApiKeyCreateNestedManyWithoutAdminUserInput
+  loginLogs?: Prisma.AdminLoginLogCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserUncheckedCreateWithoutCheckoutPageLogsInput = {
@@ -550,6 +604,8 @@ export type AdminUserUncheckedCreateWithoutCheckoutPageLogsInput = {
   cardAccessLogs?: Prisma.CardAccessAuditLogUncheckedCreateNestedManyWithoutAdminUserInput
   orderNotes?: Prisma.OrderNoteUncheckedCreateNestedManyWithoutAdminUserInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedCreateNestedManyWithoutAdminUserInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserCreateOrConnectWithoutCheckoutPageLogsInput = {
@@ -579,6 +635,8 @@ export type AdminUserUpdateWithoutCheckoutPageLogsInput = {
   cardAccessLogs?: Prisma.CardAccessAuditLogUpdateManyWithoutAdminUserNestedInput
   orderNotes?: Prisma.OrderNoteUpdateManyWithoutAdminUserNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUpdateManyWithoutAdminUserNestedInput
+  loginLogs?: Prisma.AdminLoginLogUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserUncheckedUpdateWithoutCheckoutPageLogsInput = {
@@ -592,6 +650,8 @@ export type AdminUserUncheckedUpdateWithoutCheckoutPageLogsInput = {
   cardAccessLogs?: Prisma.CardAccessAuditLogUncheckedUpdateManyWithoutAdminUserNestedInput
   orderNotes?: Prisma.OrderNoteUncheckedUpdateManyWithoutAdminUserNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedUpdateManyWithoutAdminUserNestedInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserCreateWithoutOrderNotesInput = {
@@ -605,6 +665,8 @@ export type AdminUserCreateWithoutOrderNotesInput = {
   cardAccessLogs?: Prisma.CardAccessAuditLogCreateNestedManyWithoutAdminUserInput
   checkoutPageLogs?: Prisma.CheckoutPageLogCreateNestedManyWithoutAdminUserInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  mcpApiKeys?: Prisma.McpApiKeyCreateNestedManyWithoutAdminUserInput
+  loginLogs?: Prisma.AdminLoginLogCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserUncheckedCreateWithoutOrderNotesInput = {
@@ -618,6 +680,8 @@ export type AdminUserUncheckedCreateWithoutOrderNotesInput = {
   cardAccessLogs?: Prisma.CardAccessAuditLogUncheckedCreateNestedManyWithoutAdminUserInput
   checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedCreateNestedManyWithoutAdminUserInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedCreateNestedManyWithoutAdminUserInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserCreateOrConnectWithoutOrderNotesInput = {
@@ -647,6 +711,8 @@ export type AdminUserUpdateWithoutOrderNotesInput = {
   cardAccessLogs?: Prisma.CardAccessAuditLogUpdateManyWithoutAdminUserNestedInput
   checkoutPageLogs?: Prisma.CheckoutPageLogUpdateManyWithoutAdminUserNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUpdateManyWithoutAdminUserNestedInput
+  loginLogs?: Prisma.AdminLoginLogUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserUncheckedUpdateWithoutOrderNotesInput = {
@@ -660,6 +726,8 @@ export type AdminUserUncheckedUpdateWithoutOrderNotesInput = {
   cardAccessLogs?: Prisma.CardAccessAuditLogUncheckedUpdateManyWithoutAdminUserNestedInput
   checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedUpdateManyWithoutAdminUserNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedUpdateManyWithoutAdminUserNestedInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserCreateWithoutCardAccessLogsInput = {
@@ -673,6 +741,8 @@ export type AdminUserCreateWithoutCardAccessLogsInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogCreateNestedManyWithoutAdminUserInput
   orderNotes?: Prisma.OrderNoteCreateNestedManyWithoutAdminUserInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  mcpApiKeys?: Prisma.McpApiKeyCreateNestedManyWithoutAdminUserInput
+  loginLogs?: Prisma.AdminLoginLogCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserUncheckedCreateWithoutCardAccessLogsInput = {
@@ -686,6 +756,8 @@ export type AdminUserUncheckedCreateWithoutCardAccessLogsInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedCreateNestedManyWithoutAdminUserInput
   orderNotes?: Prisma.OrderNoteUncheckedCreateNestedManyWithoutAdminUserInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedCreateNestedManyWithoutAdminUserInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserCreateOrConnectWithoutCardAccessLogsInput = {
@@ -715,6 +787,8 @@ export type AdminUserUpdateWithoutCardAccessLogsInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogUpdateManyWithoutAdminUserNestedInput
   orderNotes?: Prisma.OrderNoteUpdateManyWithoutAdminUserNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUpdateManyWithoutAdminUserNestedInput
+  loginLogs?: Prisma.AdminLoginLogUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserUncheckedUpdateWithoutCardAccessLogsInput = {
@@ -728,6 +802,8 @@ export type AdminUserUncheckedUpdateWithoutCardAccessLogsInput = {
   checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedUpdateManyWithoutAdminUserNestedInput
   orderNotes?: Prisma.OrderNoteUncheckedUpdateManyWithoutAdminUserNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedUpdateManyWithoutAdminUserNestedInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserCreateWithoutInvoicesInput = {
@@ -741,6 +817,8 @@ export type AdminUserCreateWithoutInvoicesInput = {
   cardAccessLogs?: Prisma.CardAccessAuditLogCreateNestedManyWithoutAdminUserInput
   checkoutPageLogs?: Prisma.CheckoutPageLogCreateNestedManyWithoutAdminUserInput
   orderNotes?: Prisma.OrderNoteCreateNestedManyWithoutAdminUserInput
+  mcpApiKeys?: Prisma.McpApiKeyCreateNestedManyWithoutAdminUserInput
+  loginLogs?: Prisma.AdminLoginLogCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserUncheckedCreateWithoutInvoicesInput = {
@@ -754,6 +832,8 @@ export type AdminUserUncheckedCreateWithoutInvoicesInput = {
   cardAccessLogs?: Prisma.CardAccessAuditLogUncheckedCreateNestedManyWithoutAdminUserInput
   checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedCreateNestedManyWithoutAdminUserInput
   orderNotes?: Prisma.OrderNoteUncheckedCreateNestedManyWithoutAdminUserInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedCreateNestedManyWithoutAdminUserInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedCreateNestedManyWithoutAdminUserInput
 }
 
 export type AdminUserCreateOrConnectWithoutInvoicesInput = {
@@ -783,6 +863,8 @@ export type AdminUserUpdateWithoutInvoicesInput = {
   cardAccessLogs?: Prisma.CardAccessAuditLogUpdateManyWithoutAdminUserNestedInput
   checkoutPageLogs?: Prisma.CheckoutPageLogUpdateManyWithoutAdminUserNestedInput
   orderNotes?: Prisma.OrderNoteUpdateManyWithoutAdminUserNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUpdateManyWithoutAdminUserNestedInput
+  loginLogs?: Prisma.AdminLoginLogUpdateManyWithoutAdminUserNestedInput
 }
 
 export type AdminUserUncheckedUpdateWithoutInvoicesInput = {
@@ -796,6 +878,160 @@ export type AdminUserUncheckedUpdateWithoutInvoicesInput = {
   cardAccessLogs?: Prisma.CardAccessAuditLogUncheckedUpdateManyWithoutAdminUserNestedInput
   checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedUpdateManyWithoutAdminUserNestedInput
   orderNotes?: Prisma.OrderNoteUncheckedUpdateManyWithoutAdminUserNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedUpdateManyWithoutAdminUserNestedInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedUpdateManyWithoutAdminUserNestedInput
+}
+
+export type AdminUserCreateWithoutMcpApiKeysInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  role?: $Enums.AdminRole
+  createdAt?: Date | string
+  createdCheckoutPages?: Prisma.CheckoutPageCreateNestedManyWithoutCreatedByInput
+  cardAccessLogs?: Prisma.CardAccessAuditLogCreateNestedManyWithoutAdminUserInput
+  checkoutPageLogs?: Prisma.CheckoutPageLogCreateNestedManyWithoutAdminUserInput
+  orderNotes?: Prisma.OrderNoteCreateNestedManyWithoutAdminUserInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  loginLogs?: Prisma.AdminLoginLogCreateNestedManyWithoutAdminUserInput
+}
+
+export type AdminUserUncheckedCreateWithoutMcpApiKeysInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  role?: $Enums.AdminRole
+  createdAt?: Date | string
+  createdCheckoutPages?: Prisma.CheckoutPageUncheckedCreateNestedManyWithoutCreatedByInput
+  cardAccessLogs?: Prisma.CardAccessAuditLogUncheckedCreateNestedManyWithoutAdminUserInput
+  checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedCreateNestedManyWithoutAdminUserInput
+  orderNotes?: Prisma.OrderNoteUncheckedCreateNestedManyWithoutAdminUserInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedCreateNestedManyWithoutAdminUserInput
+}
+
+export type AdminUserCreateOrConnectWithoutMcpApiKeysInput = {
+  where: Prisma.AdminUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdminUserCreateWithoutMcpApiKeysInput, Prisma.AdminUserUncheckedCreateWithoutMcpApiKeysInput>
+}
+
+export type AdminUserUpsertWithoutMcpApiKeysInput = {
+  update: Prisma.XOR<Prisma.AdminUserUpdateWithoutMcpApiKeysInput, Prisma.AdminUserUncheckedUpdateWithoutMcpApiKeysInput>
+  create: Prisma.XOR<Prisma.AdminUserCreateWithoutMcpApiKeysInput, Prisma.AdminUserUncheckedCreateWithoutMcpApiKeysInput>
+  where?: Prisma.AdminUserWhereInput
+}
+
+export type AdminUserUpdateToOneWithWhereWithoutMcpApiKeysInput = {
+  where?: Prisma.AdminUserWhereInput
+  data: Prisma.XOR<Prisma.AdminUserUpdateWithoutMcpApiKeysInput, Prisma.AdminUserUncheckedUpdateWithoutMcpApiKeysInput>
+}
+
+export type AdminUserUpdateWithoutMcpApiKeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdCheckoutPages?: Prisma.CheckoutPageUpdateManyWithoutCreatedByNestedInput
+  cardAccessLogs?: Prisma.CardAccessAuditLogUpdateManyWithoutAdminUserNestedInput
+  checkoutPageLogs?: Prisma.CheckoutPageLogUpdateManyWithoutAdminUserNestedInput
+  orderNotes?: Prisma.OrderNoteUpdateManyWithoutAdminUserNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  loginLogs?: Prisma.AdminLoginLogUpdateManyWithoutAdminUserNestedInput
+}
+
+export type AdminUserUncheckedUpdateWithoutMcpApiKeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdCheckoutPages?: Prisma.CheckoutPageUncheckedUpdateManyWithoutCreatedByNestedInput
+  cardAccessLogs?: Prisma.CardAccessAuditLogUncheckedUpdateManyWithoutAdminUserNestedInput
+  checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedUpdateManyWithoutAdminUserNestedInput
+  orderNotes?: Prisma.OrderNoteUncheckedUpdateManyWithoutAdminUserNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  loginLogs?: Prisma.AdminLoginLogUncheckedUpdateManyWithoutAdminUserNestedInput
+}
+
+export type AdminUserCreateWithoutLoginLogsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  role?: $Enums.AdminRole
+  createdAt?: Date | string
+  createdCheckoutPages?: Prisma.CheckoutPageCreateNestedManyWithoutCreatedByInput
+  cardAccessLogs?: Prisma.CardAccessAuditLogCreateNestedManyWithoutAdminUserInput
+  checkoutPageLogs?: Prisma.CheckoutPageLogCreateNestedManyWithoutAdminUserInput
+  orderNotes?: Prisma.OrderNoteCreateNestedManyWithoutAdminUserInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByInput
+  mcpApiKeys?: Prisma.McpApiKeyCreateNestedManyWithoutAdminUserInput
+}
+
+export type AdminUserUncheckedCreateWithoutLoginLogsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  name: string
+  role?: $Enums.AdminRole
+  createdAt?: Date | string
+  createdCheckoutPages?: Prisma.CheckoutPageUncheckedCreateNestedManyWithoutCreatedByInput
+  cardAccessLogs?: Prisma.CardAccessAuditLogUncheckedCreateNestedManyWithoutAdminUserInput
+  checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedCreateNestedManyWithoutAdminUserInput
+  orderNotes?: Prisma.OrderNoteUncheckedCreateNestedManyWithoutAdminUserInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedCreateNestedManyWithoutAdminUserInput
+}
+
+export type AdminUserCreateOrConnectWithoutLoginLogsInput = {
+  where: Prisma.AdminUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdminUserCreateWithoutLoginLogsInput, Prisma.AdminUserUncheckedCreateWithoutLoginLogsInput>
+}
+
+export type AdminUserUpsertWithoutLoginLogsInput = {
+  update: Prisma.XOR<Prisma.AdminUserUpdateWithoutLoginLogsInput, Prisma.AdminUserUncheckedUpdateWithoutLoginLogsInput>
+  create: Prisma.XOR<Prisma.AdminUserCreateWithoutLoginLogsInput, Prisma.AdminUserUncheckedCreateWithoutLoginLogsInput>
+  where?: Prisma.AdminUserWhereInput
+}
+
+export type AdminUserUpdateToOneWithWhereWithoutLoginLogsInput = {
+  where?: Prisma.AdminUserWhereInput
+  data: Prisma.XOR<Prisma.AdminUserUpdateWithoutLoginLogsInput, Prisma.AdminUserUncheckedUpdateWithoutLoginLogsInput>
+}
+
+export type AdminUserUpdateWithoutLoginLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdCheckoutPages?: Prisma.CheckoutPageUpdateManyWithoutCreatedByNestedInput
+  cardAccessLogs?: Prisma.CardAccessAuditLogUpdateManyWithoutAdminUserNestedInput
+  checkoutPageLogs?: Prisma.CheckoutPageLogUpdateManyWithoutAdminUserNestedInput
+  orderNotes?: Prisma.OrderNoteUpdateManyWithoutAdminUserNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCreatedByNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUpdateManyWithoutAdminUserNestedInput
+}
+
+export type AdminUserUncheckedUpdateWithoutLoginLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdCheckoutPages?: Prisma.CheckoutPageUncheckedUpdateManyWithoutCreatedByNestedInput
+  cardAccessLogs?: Prisma.CardAccessAuditLogUncheckedUpdateManyWithoutAdminUserNestedInput
+  checkoutPageLogs?: Prisma.CheckoutPageLogUncheckedUpdateManyWithoutAdminUserNestedInput
+  orderNotes?: Prisma.OrderNoteUncheckedUpdateManyWithoutAdminUserNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+  mcpApiKeys?: Prisma.McpApiKeyUncheckedUpdateManyWithoutAdminUserNestedInput
 }
 
 
@@ -809,6 +1045,8 @@ export type AdminUserCountOutputType = {
   checkoutPageLogs: number
   orderNotes: number
   invoices: number
+  mcpApiKeys: number
+  loginLogs: number
 }
 
 export type AdminUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -817,6 +1055,8 @@ export type AdminUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   checkoutPageLogs?: boolean | AdminUserCountOutputTypeCountCheckoutPageLogsArgs
   orderNotes?: boolean | AdminUserCountOutputTypeCountOrderNotesArgs
   invoices?: boolean | AdminUserCountOutputTypeCountInvoicesArgs
+  mcpApiKeys?: boolean | AdminUserCountOutputTypeCountMcpApiKeysArgs
+  loginLogs?: boolean | AdminUserCountOutputTypeCountLoginLogsArgs
 }
 
 /**
@@ -864,6 +1104,20 @@ export type AdminUserCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Ty
   where?: Prisma.InvoiceWhereInput
 }
 
+/**
+ * AdminUserCountOutputType without action
+ */
+export type AdminUserCountOutputTypeCountMcpApiKeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.McpApiKeyWhereInput
+}
+
+/**
+ * AdminUserCountOutputType without action
+ */
+export type AdminUserCountOutputTypeCountLoginLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdminLoginLogWhereInput
+}
+
 
 export type AdminUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -877,6 +1131,8 @@ export type AdminUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   checkoutPageLogs?: boolean | Prisma.AdminUser$checkoutPageLogsArgs<ExtArgs>
   orderNotes?: boolean | Prisma.AdminUser$orderNotesArgs<ExtArgs>
   invoices?: boolean | Prisma.AdminUser$invoicesArgs<ExtArgs>
+  mcpApiKeys?: boolean | Prisma.AdminUser$mcpApiKeysArgs<ExtArgs>
+  loginLogs?: boolean | Prisma.AdminUser$loginLogsArgs<ExtArgs>
   _count?: boolean | Prisma.AdminUserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["adminUser"]>
 
@@ -914,6 +1170,8 @@ export type AdminUserInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   checkoutPageLogs?: boolean | Prisma.AdminUser$checkoutPageLogsArgs<ExtArgs>
   orderNotes?: boolean | Prisma.AdminUser$orderNotesArgs<ExtArgs>
   invoices?: boolean | Prisma.AdminUser$invoicesArgs<ExtArgs>
+  mcpApiKeys?: boolean | Prisma.AdminUser$mcpApiKeysArgs<ExtArgs>
+  loginLogs?: boolean | Prisma.AdminUser$loginLogsArgs<ExtArgs>
   _count?: boolean | Prisma.AdminUserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AdminUserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -927,6 +1185,8 @@ export type $AdminUserPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     checkoutPageLogs: Prisma.$CheckoutPageLogPayload<ExtArgs>[]
     orderNotes: Prisma.$OrderNotePayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
+    mcpApiKeys: Prisma.$McpApiKeyPayload<ExtArgs>[]
+    loginLogs: Prisma.$AdminLoginLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1334,6 +1594,8 @@ export interface Prisma__AdminUserClient<T, Null = never, ExtArgs extends runtim
   checkoutPageLogs<T extends Prisma.AdminUser$checkoutPageLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminUser$checkoutPageLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CheckoutPageLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orderNotes<T extends Prisma.AdminUser$orderNotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminUser$orderNotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.AdminUser$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminUser$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  mcpApiKeys<T extends Prisma.AdminUser$mcpApiKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminUser$mcpApiKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$McpApiKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  loginLogs<T extends Prisma.AdminUser$loginLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdminUser$loginLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminLoginLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1879,6 +2141,54 @@ export type AdminUser$invoicesArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
+}
+
+/**
+ * AdminUser.mcpApiKeys
+ */
+export type AdminUser$mcpApiKeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the McpApiKey
+   */
+  select?: Prisma.McpApiKeySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the McpApiKey
+   */
+  omit?: Prisma.McpApiKeyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.McpApiKeyInclude<ExtArgs> | null
+  where?: Prisma.McpApiKeyWhereInput
+  orderBy?: Prisma.McpApiKeyOrderByWithRelationInput | Prisma.McpApiKeyOrderByWithRelationInput[]
+  cursor?: Prisma.McpApiKeyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.McpApiKeyScalarFieldEnum | Prisma.McpApiKeyScalarFieldEnum[]
+}
+
+/**
+ * AdminUser.loginLogs
+ */
+export type AdminUser$loginLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdminLoginLog
+   */
+  select?: Prisma.AdminLoginLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AdminLoginLog
+   */
+  omit?: Prisma.AdminLoginLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdminLoginLogInclude<ExtArgs> | null
+  where?: Prisma.AdminLoginLogWhereInput
+  orderBy?: Prisma.AdminLoginLogOrderByWithRelationInput | Prisma.AdminLoginLogOrderByWithRelationInput[]
+  cursor?: Prisma.AdminLoginLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdminLoginLogScalarFieldEnum | Prisma.AdminLoginLogScalarFieldEnum[]
 }
 
 /**
