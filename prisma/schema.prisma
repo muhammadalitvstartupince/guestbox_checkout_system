@@ -139,6 +139,8 @@ model AdminUser {
   checkoutPageLogs     CheckoutPageLog[]
   orderNotes           OrderNote[]
   invoices             Invoice[]
+  mcpApiKeys           McpApiKey[]
+  loginLogs            AdminLoginLog[]
 
   @@map("admin_users")
 }
@@ -885,4 +887,57 @@ model InvoiceEvent {
   createdAt   DateTime @default(now()) @map("created_at")
 
   @@map("invoice_events")
+}
+
+// ---------------------------------------------------------------------------
+// MCP (Model Context Protocol) — API key auth for external AI clients
+// ---------------------------------------------------------------------------
+
+model McpApiKey {
+  id          String    @id @default(uuid()) @db.Uuid
+  adminUserId String    @map("admin_user_id") @db.Uuid
+  adminUser   AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+  keyHash     String    @unique @map("key_hash")
+  keyPrefix   String    @map("key_prefix")
+  name        String
+  revokedAt   DateTime? @map("revoked_at")
+  lastUsedAt  DateTime? @map("last_used_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  accessLogs McpAccessLog[]
+
+  @@map("mcp_api_keys")
+}
+
+model McpAccessLog {
+  id        String    @id @default(uuid()) @db.Uuid
+  apiKeyId  String    @map("api_key_id") @db.Uuid
+  apiKey    McpApiKey @relation(fields: [apiKeyId], references: [id], onDelete: Cascade)
+  tool      String
+  params    Json
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("mcp_access_logs")
+}
+
+// ---------------------------------------------------------------------------
+// Admin login audit log — tracks every login event for security auditing
+// and 2FA brute-force protection (counts per nonce replace in-memory Maps)
+// ---------------------------------------------------------------------------
+
+model AdminLoginLog {
+  id          String     @id @default(uuid()) @db.Uuid
+  adminUserId String?    @map("admin_user_id") @db.Uuid
+  adminUser   AdminUser? @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
+  email       String
+  // password_ok, password_fail, 2fa_sent, 2fa_ok, 2fa_fail, 2fa_locked, 2fa_rate_limited
+  event       String
+  ipAddress   String?    @map("ip_address")
+  userAgent   String?    @map("user_agent")
+  nonce       String?    // 2FA nonce — used to count failed attempts per code
+  createdAt   DateTime   @default(now()) @map("created_at")
+
+  @@index([nonce, event])
+  @@index([email, event, createdAt])
+  @@map("admin_login_logs")
 }

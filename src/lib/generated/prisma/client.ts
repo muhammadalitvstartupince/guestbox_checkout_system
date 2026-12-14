@@ -201,3 +201,18 @@ export type InvoiceLineItem = Prisma.InvoiceLineItemModel
  * 
  */
 export type InvoiceEvent = Prisma.InvoiceEventModel
+/**
+ * Model McpApiKey
+ * 
+ */
+export type McpApiKey = Prisma.McpApiKeyModel
+/**
+ * Model McpAccessLog
+ * 
+ */
+export type McpAccessLog = Prisma.McpAccessLogModel
+/**
+ * Model AdminLoginLog
+ * 
+ */
+export type AdminLoginLog = Prisma.AdminLoginLogModel
