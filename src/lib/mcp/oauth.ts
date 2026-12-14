@@ -9,26 +9,8 @@ function getSecret(): Uint8Array {
   return new TextEncoder().encode(secret);
 }
 
-// In-memory OAuth client store. Clients survive within a single server instance.
-// Claude.ai re-registers if the client_id is unknown, so cold starts are fine.
-const clients = new Map<string, OAuthClient>();
-const MAX_CLIENTS = 100;
-
 // Used auth code JTIs — prevents replay within the 5min window
 const usedCodes = new Set<string>();
-
-interface OAuthClient {
-  client_id: string;
-  client_secret_hash: string;
-  redirect_uris: string[];
-  client_name?: string;
-  created_at: number;
-}
-
-export function getBaseUrl(host: string): string {
-  const proto = host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https";
-  return `${proto}://${host}`;
-}
 
 function hashSecret(secret: string): string {
   return createHash("sha256").update(secret).digest("hex");
@@ -43,52 +25,61 @@ function isValidRedirectUri(uri: string): boolean {
   }
 }
 
-// --- Client Registration ---
+export function getBaseUrl(host: string): string {
+  const proto = host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https";
+  return `${proto}://${host}`;
+}
 
-export function registerClient(params: {
+// --- Client Registration (DB-backed) ---
+
+export async function registerClient(params: {
   redirect_uris: string[];
   client_name?: string;
-}): { client_id: string; client_secret: string; redirect_uris: string[]; client_name?: string; created_at: number } {
-  // Validate redirect URIs
+}): Promise<{ client_id: string; client_secret: string; redirect_uris: string[]; client_name?: string; created_at: number }> {
   for (const uri of params.redirect_uris) {
     if (!isValidRedirectUri(uri)) {
       throw new Error(`Invalid redirect_uri: ${uri}`);
     }
   }
 
-  // Cap registered clients to prevent memory exhaustion
-  if (clients.size >= MAX_CLIENTS) {
-    // Evict oldest
-    const oldest = [...clients.entries()].sort((a, b) => a[1].created_at - b[1].created_at)[0];
-    if (oldest) clients.delete(oldest[0]);
-  }
-
-  const client_id = crypto.randomUUID();
   const client_secret = crypto.randomUUID();
-  const client: OAuthClient = {
-    client_id,
-    client_secret_hash: hashSecret(client_secret),
-    redirect_uris: params.redirect_uris,
-    client_name: params.client_name,
-    created_at: Date.now(),
-  };
-  clients.set(client_id, client);
 
-  // Return plaintext secret to caller (shown once)
+  const row = await prisma.oAuthClient.create({
+    data: {
+      clientSecretHash: hashSecret(client_secret),
+      redirectUris: params.redirect_uris,
+      clientName: params.client_name,
+    },
+  });
+
   return {
-    client_id,
+    client_id: row.id,
     client_secret,
-    redirect_uris: client.redirect_uris,
-    client_name: client.client_name,
-    created_at: client.created_at,
+    redirect_uris: row.redirectUris,
+    client_name: row.clientName ?? undefined,
+    created_at: row.createdAt.getTime(),
   };
 }
 
-export function getClient(clientId: string): OAuthClient | undefined {
-  return clients.get(clientId);
+export async function getClient(clientId: string): Promise<{
+  client_id: string;
+  client_secret_hash: string;
+  redirect_uris: string[];
+  client_name?: string;
+} | null> {
+  const row = await prisma.oAuthClient.findUnique({ where: { id: clientId } });
+  if (!row) return null;
+  return {
+    client_id: row.id,
+    client_secret_hash: row.clientSecretHash,
+    redirect_uris: row.redirectUris,
+    client_name: row.clientName ?? undefined,
+  };
 }
 
-export function verifyClientSecret(client: OAuthClient, secret: string): boolean {
+type OAuthClientInfo = NonNullable<Awaited<ReturnType<typeof getClient>>>;
+
+export function verifyClientSecret(client: OAuthClientInfo, secret: string): boolean {
   const incomingHash = hashSecret(secret);
   const a = Buffer.from(client.client_secret_hash, "hex");
   const b = Buffer.from(incomingHash, "hex");
@@ -96,7 +87,7 @@ export function verifyClientSecret(client: OAuthClient, secret: string): boolean
   return timingSafeEqual(a, b);
 }
 
-export function clientOwnsRedirectUri(client: OAuthClient, uri: string): boolean {
+export function clientOwnsRedirectUri(client: OAuthClientInfo, uri: string): boolean {
   return client.redirect_uris.includes(uri);
 }
 

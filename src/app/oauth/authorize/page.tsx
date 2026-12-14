@@ -33,7 +33,7 @@ export default async function OAuthAuthorizePage({ searchParams }: Props) {
     );
   }
 
-  const client = getClient(client_id);
+  const client = await getClient(client_id);
   if (!client) {
     return (
       <div className="max-w-sm text-center">
