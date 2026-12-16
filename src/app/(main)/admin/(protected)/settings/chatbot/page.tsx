@@ -20,6 +20,7 @@ export default async function ChatbotSettingsPage() {
           systemPrompt: settings.systemPrompt,
           webhookChatStarted: settings.webhookChatStarted ?? "",
           webhookChatAbandoned: settings.webhookChatAbandoned ?? "",
+          webhookHandoffRequested: settings.webhookHandoffRequested ?? "",
           maxMessages: settings.maxMessages,
           chatModel: settings.chatModel,
           summarizerModel: settings.summarizerModel,

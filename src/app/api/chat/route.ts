@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { prisma } from "@/lib/db/client";
 import { getChatbotSettings } from "@/lib/chatbot/settings";
-
+import { searchHelpCenter, getKnowledgeBaseSummary } from "@/lib/chatbot/knowledge-base";
 const anthropic = new Anthropic();
 
 const TOOLS: Anthropic.Tool[] = [
@@ -74,6 +74,17 @@ const TOOLS: Anthropic.Tool[] = [
       required: [],
     },
   },
+  {
+    name: "search_help_center",
+    description: "Search the GuestBox Help Center for articles about a topic. Use when a customer asks a product question you're not sure about.",
+    input_schema: {
+      type: "object" as const,
+      properties: {
+        query: { type: "string", description: "Search query (e.g. 'hostaway integration', 'billing plans')" },
+      },
+      required: ["query"],
+    },
+  },
 ];
 
 interface ChatRequestBody {
@@ -82,6 +93,7 @@ interface ChatRequestBody {
   checkoutContext?: {
     productName: string;
     basePriceCents: number;
+    promoPriceCents?: number;
     priceTiers: { minQty: number; maxQty: number | null; priceCents: number }[];
     billingPlans: { id: string; label: string; interval: string; priceCents: number }[];
     planTiers: { id: string; name: string; prices: { minQty: number; maxQty: number | null; monthlyPriceCents: number }[] }[];
@@ -120,12 +132,16 @@ export async function POST(req: NextRequest) {
 
     const conversation = await prisma.chatConversation.findUnique({
       where: { id: conversationId },
-      include: { messages: { orderBy: { createdAt: "asc" }, take: chatSettings.maxMessages } },
+      include: {
+        messages: { orderBy: { createdAt: "asc" }, take: chatSettings.maxMessages },
+        checkoutPage: { select: { title: true, slug: true } },
+      },
     });
 
     if (!conversation) {
       return NextResponse.json({ error: "Conversation not found" }, { status: 404 });
     }
+
 
     // Enforce message limit — count user messages only
     const userMessageCount = conversation.messages.filter((m) => m.role === "user").length;
@@ -140,16 +156,28 @@ export async function POST(req: NextRequest) {
       data: { conversationId, role: "user", content: message.trim() },
     });
 
-    // Build message history for Claude
-    const history: Anthropic.MessageParam[] = conversation.messages.map((m) => ({
-      role: m.role as "user" | "assistant",
-      content: m.content,
-    }));
+    // Build message history for Claude (skip system messages — only user/assistant are valid)
+    const history: Anthropic.MessageParam[] = conversation.messages
+      .filter((m) => m.role === "user" || m.role === "assistant")
+      .map((m) => ({
+        role: m.role as "user" | "assistant",
+        content: m.content,
+      }));
     history.push({ role: "user", content: message.trim() });
 
     // Inject checkout context into system prompt if provided
     let systemPrompt = chatSettings.systemPrompt;
+
+    // Inject Help Center knowledge summary
+    try {
+      const kbSummary = await getKnowledgeBaseSummary();
+      if (kbSummary) systemPrompt += `\n\n${kbSummary}`;
+    } catch {
+      // KB fetch failed — bot continues without it
+    }
     if (checkoutContext) {
+      const hasPromo = !!checkoutContext.promoPriceCents;
+      const currentPrice = checkoutContext.promoPriceCents || checkoutContext.basePriceCents;
       const tierStr = checkoutContext.priceTiers.length > 0
         ? checkoutContext.priceTiers.map((t) => `${t.minQty}${t.maxQty ? `-${t.maxQty}` : "+"} units: $${(t.priceCents / 100).toFixed(2)}/ea`).join(", ")
         : "No volume tiers";
@@ -164,11 +192,13 @@ export async function POST(req: NextRequest) {
 
       systemPrompt += `\n\nCHECKOUT CONTEXT:
 - Product: ${checkoutContext.productName}
-- Base price: $${(checkoutContext.basePriceCents / 100).toFixed(2)}
-- Volume tiers: ${tierStr}
+- CURRENT PRICE: $${(currentPrice / 100).toFixed(2)}/device${hasPromo ? " (promotional price — this is the price customers see)" : ""}
+- Base price (before promo): $${(checkoutContext.basePriceCents / 100).toFixed(2)}
+- Volume tiers (base, before promo): ${tierStr}
 - Billing plans: ${planStr}
 - Add-ons: ${addonStr}
-- Shipping: Free domestic (USA). International calculated at checkout.`;
+- Shipping: Free domestic (USA). International calculated at checkout.
+${hasPromo ? "IMPORTANT: A promotion is active. When quoting prices, ALWAYS use the CURRENT PRICE above, NOT the base tiers. The volume tiers are internal base prices — do NOT share them with the customer." : ""}`;
     }
 
     if (formState) {
@@ -186,7 +216,7 @@ export async function POST(req: NextRequest) {
 - Unit price: ${fmtDollars(formState.unitPriceCents)}/device
 - Current total: ${fmtDollars(formState.totalCents)}
 ${formState.promoApplied ? `- Promo applied: ${formState.promoCode} (saving ${fmtDollars(formState.promoSavingsCents)})` : "- No promo applied"}
-Use this to avoid asking for info the customer has already provided. Use the REAL prices above when showing order summary — never guess prices.`;
+Use this to avoid asking for info the customer has already provided. The Unit price above is the ACTUAL price the customer pays — always quote this price, not base tiers.`;
     }
 
     // Tool-use loop: Claude may return tool calls, we send results back and let it continue
@@ -219,18 +249,23 @@ Use this to avoid asking for info the customer has already provided. Use the REA
       // If no tool calls, we're done — Claude gave a final text response
       if (response.stop_reason !== "tool_use" || toolUseBlocks.length === 0) break;
 
+      // Execute server-side tools, return stubs for client-side tools
+      const toolResults: Anthropic.ToolResultBlockParam[] = [];
+      for (const t of toolUseBlocks) {
+        if (t.name === "search_help_center") {
+          const query = (t.input as { query: string }).query;
+          const result = await searchHelpCenter(query);
+          toolResults.push({ type: "tool_result", tool_use_id: t.id, content: result });
+        } else {
+          toolResults.push({ type: "tool_result", tool_use_id: t.id, content: `Done — ${t.name} executed successfully.` });
+        }
+      }
+
       // Send tool results back so Claude can continue
       currentMessages = [
         ...currentMessages,
         { role: "assistant" as const, content: response.content },
-        {
-          role: "user" as const,
-          content: toolUseBlocks.map((t) => ({
-            type: "tool_result" as const,
-            tool_use_id: t.id,
-            content: `Done — ${t.name} executed successfully.`,
-          })),
-        },
+        { role: "user" as const, content: toolResults },
       ];
     }
 
@@ -253,9 +288,12 @@ Use this to avoid asking for info the customer has already provided. Use the REA
       data: { lastMessageAt: new Date() },
     });
 
+    // Filter out server-side tools from client tool calls
+    const clientToolCalls = allToolCalls.filter((t) => t.name !== "search_help_center");
+
     return NextResponse.json({
       reply: assistantText,
-      toolCalls: allToolCalls.length > 0 ? allToolCalls : undefined,
+      toolCalls: clientToolCalls.length > 0 ? clientToolCalls : undefined,
     });
   } catch (err) {
     console.error("Chat API error:", err);

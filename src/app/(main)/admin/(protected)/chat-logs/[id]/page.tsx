@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { verifyAdminSession } from "@/lib/auth/dal";
+import { verifySession } from "@/lib/auth/dal";
 import { prisma } from "@/lib/db/client";
+import { MarkContactedButton, AdminNotesForm } from "./ChatLogActions";
 
 export default async function ChatLogDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  await verifyAdminSession();
+  await verifySession();
   const { id } = await params;
 
   const conversation = await prisma.chatConversation.findUnique({
@@ -80,7 +81,21 @@ export default async function ChatLogDetailPage({ params }: { params: Promise<{ 
                 <dd className="text-xs text-red-600 dark:text-red-400">{conversation.abandonedAt.toISOString().slice(0, 16).replace("T", " ")}</dd>
               </div>
             )}
+            {conversation.contactedAt && (
+              <div>
+                <dt className="text-zinc-500 dark:text-zinc-400">Contacted</dt>
+                <dd className="text-xs text-emerald-600 dark:text-emerald-400">{conversation.contactedAt.toISOString().slice(0, 16).replace("T", " ")}</dd>
+              </div>
+            )}
           </dl>
+
+          <div className="mt-4">
+            <MarkContactedButton conversationId={conversation.id} contacted={conversation.status === "contacted"} />
+          </div>
+
+          <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+            <AdminNotesForm conversationId={conversation.id} initialNotes={conversation.adminNotes ?? ""} />
+          </div>
         </div>
 
         {/* Chat transcript */}

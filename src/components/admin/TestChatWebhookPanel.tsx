@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { testChatStartedWebhook, testChatAbandonedWebhook, runAbandonedChatScan, testLlmApiKey } from "@/app/(main)/admin/(protected)/settings/chatbot/actions";
+import { testChatStartedWebhook, testChatAbandonedWebhook, testHandoffWebhook, runAbandonedChatScan, testLlmApiKey } from "@/app/(main)/admin/(protected)/settings/chatbot/actions";
 import { initialTestWebhookState } from "@/app/(main)/admin/(protected)/settings/chatbot/types";
 
 const sectionClass = "rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900";
@@ -24,6 +24,7 @@ function StatusMessage({ status, message }: { status: string; message?: string }
 export function TestChatWebhookPanel() {
   const [startedState, startedAction, startedPending] = useActionState(testChatStartedWebhook, initialTestWebhookState);
   const [abandonedState, abandonedAction, abandonedPending] = useActionState(testChatAbandonedWebhook, initialTestWebhookState);
+  const [handoffState, handoffAction, handoffPending] = useActionState(testHandoffWebhook, initialTestWebhookState);
   const [scanState, scanAction, scanPending] = useActionState(runAbandonedChatScan, initialTestWebhookState);
   const [llmState, llmAction, llmPending] = useActionState(testLlmApiKey, initialTestWebhookState);
 
@@ -65,6 +66,15 @@ export function TestChatWebhookPanel() {
               </button>
             </form>
             <StatusMessage status={abandonedState.status} message={abandonedState.message} />
+          </div>
+
+          <div>
+            <form action={handoffAction}>
+              <button type="submit" disabled={handoffPending} className={btnClass}>
+                {handoffPending ? "Sending..." : "Test Handoff Requested"}
+              </button>
+            </form>
+            <StatusMessage status={handoffState.status} message={handoffState.message} />
           </div>
         </div>
       </section>

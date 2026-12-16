@@ -537,6 +537,7 @@ export const ChatbotSettingsScalarFieldEnum = {
   systemPrompt: 'systemPrompt',
   webhookChatStarted: 'webhookChatStarted',
   webhookChatAbandoned: 'webhookChatAbandoned',
+  webhookHandoffRequested: 'webhookHandoffRequested',
   maxMessages: 'maxMessages',
   chatModel: 'chatModel',
   summarizerModel: 'summarizerModel',
@@ -562,9 +563,12 @@ export const ChatConversationScalarFieldEnum = {
   metadata: 'metadata',
   startedAt: 'startedAt',
   lastMessageAt: 'lastMessageAt',
+  handoffRequestedAt: 'handoffRequestedAt',
+  contactedAt: 'contactedAt',
   abandonedAt: 'abandonedAt',
   abandonedNotifiedAt: 'abandonedNotifiedAt',
-  completedAt: 'completedAt'
+  completedAt: 'completedAt',
+  adminNotes: 'adminNotes'
 } as const
 
 export type ChatConversationScalarFieldEnum = (typeof ChatConversationScalarFieldEnum)[keyof typeof ChatConversationScalarFieldEnum]
