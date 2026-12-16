@@ -39,6 +39,7 @@ export type ChatbotSettingsMinAggregateOutputType = {
   systemPrompt: string | null
   webhookChatStarted: string | null
   webhookChatAbandoned: string | null
+  webhookHandoffRequested: string | null
   maxMessages: number | null
   chatModel: string | null
   summarizerModel: string | null
@@ -51,6 +52,7 @@ export type ChatbotSettingsMaxAggregateOutputType = {
   systemPrompt: string | null
   webhookChatStarted: string | null
   webhookChatAbandoned: string | null
+  webhookHandoffRequested: string | null
   maxMessages: number | null
   chatModel: string | null
   summarizerModel: string | null
@@ -63,6 +65,7 @@ export type ChatbotSettingsCountAggregateOutputType = {
   systemPrompt: number
   webhookChatStarted: number
   webhookChatAbandoned: number
+  webhookHandoffRequested: number
   maxMessages: number
   chatModel: number
   summarizerModel: number
@@ -85,6 +88,7 @@ export type ChatbotSettingsMinAggregateInputType = {
   systemPrompt?: true
   webhookChatStarted?: true
   webhookChatAbandoned?: true
+  webhookHandoffRequested?: true
   maxMessages?: true
   chatModel?: true
   summarizerModel?: true
@@ -97,6 +101,7 @@ export type ChatbotSettingsMaxAggregateInputType = {
   systemPrompt?: true
   webhookChatStarted?: true
   webhookChatAbandoned?: true
+  webhookHandoffRequested?: true
   maxMessages?: true
   chatModel?: true
   summarizerModel?: true
@@ -109,6 +114,7 @@ export type ChatbotSettingsCountAggregateInputType = {
   systemPrompt?: true
   webhookChatStarted?: true
   webhookChatAbandoned?: true
+  webhookHandoffRequested?: true
   maxMessages?: true
   chatModel?: true
   summarizerModel?: true
@@ -208,6 +214,7 @@ export type ChatbotSettingsGroupByOutputType = {
   systemPrompt: string
   webhookChatStarted: string | null
   webhookChatAbandoned: string | null
+  webhookHandoffRequested: string | null
   maxMessages: number
   chatModel: string | null
   summarizerModel: string | null
@@ -243,6 +250,7 @@ export type ChatbotSettingsWhereInput = {
   systemPrompt?: Prisma.StringFilter<"ChatbotSettings"> | string
   webhookChatStarted?: Prisma.StringNullableFilter<"ChatbotSettings"> | string | null
   webhookChatAbandoned?: Prisma.StringNullableFilter<"ChatbotSettings"> | string | null
+  webhookHandoffRequested?: Prisma.StringNullableFilter<"ChatbotSettings"> | string | null
   maxMessages?: Prisma.IntFilter<"ChatbotSettings"> | number
   chatModel?: Prisma.StringNullableFilter<"ChatbotSettings"> | string | null
   summarizerModel?: Prisma.StringNullableFilter<"ChatbotSettings"> | string | null
@@ -255,6 +263,7 @@ export type ChatbotSettingsOrderByWithRelationInput = {
   systemPrompt?: Prisma.SortOrder
   webhookChatStarted?: Prisma.SortOrderInput | Prisma.SortOrder
   webhookChatAbandoned?: Prisma.SortOrderInput | Prisma.SortOrder
+  webhookHandoffRequested?: Prisma.SortOrderInput | Prisma.SortOrder
   maxMessages?: Prisma.SortOrder
   chatModel?: Prisma.SortOrderInput | Prisma.SortOrder
   summarizerModel?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -270,6 +279,7 @@ export type ChatbotSettingsWhereUniqueInput = Prisma.AtLeast<{
   systemPrompt?: Prisma.StringFilter<"ChatbotSettings"> | string
   webhookChatStarted?: Prisma.StringNullableFilter<"ChatbotSettings"> | string | null
   webhookChatAbandoned?: Prisma.StringNullableFilter<"ChatbotSettings"> | string | null
+  webhookHandoffRequested?: Prisma.StringNullableFilter<"ChatbotSettings"> | string | null
   maxMessages?: Prisma.IntFilter<"ChatbotSettings"> | number
   chatModel?: Prisma.StringNullableFilter<"ChatbotSettings"> | string | null
   summarizerModel?: Prisma.StringNullableFilter<"ChatbotSettings"> | string | null
@@ -282,6 +292,7 @@ export type ChatbotSettingsOrderByWithAggregationInput = {
   systemPrompt?: Prisma.SortOrder
   webhookChatStarted?: Prisma.SortOrderInput | Prisma.SortOrder
   webhookChatAbandoned?: Prisma.SortOrderInput | Prisma.SortOrder
+  webhookHandoffRequested?: Prisma.SortOrderInput | Prisma.SortOrder
   maxMessages?: Prisma.SortOrder
   chatModel?: Prisma.SortOrderInput | Prisma.SortOrder
   summarizerModel?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -302,6 +313,7 @@ export type ChatbotSettingsScalarWhereWithAggregatesInput = {
   systemPrompt?: Prisma.StringWithAggregatesFilter<"ChatbotSettings"> | string
   webhookChatStarted?: Prisma.StringNullableWithAggregatesFilter<"ChatbotSettings"> | string | null
   webhookChatAbandoned?: Prisma.StringNullableWithAggregatesFilter<"ChatbotSettings"> | string | null
+  webhookHandoffRequested?: Prisma.StringNullableWithAggregatesFilter<"ChatbotSettings"> | string | null
   maxMessages?: Prisma.IntWithAggregatesFilter<"ChatbotSettings"> | number
   chatModel?: Prisma.StringNullableWithAggregatesFilter<"ChatbotSettings"> | string | null
   summarizerModel?: Prisma.StringNullableWithAggregatesFilter<"ChatbotSettings"> | string | null
@@ -314,6 +326,7 @@ export type ChatbotSettingsCreateInput = {
   systemPrompt: string
   webhookChatStarted?: string | null
   webhookChatAbandoned?: string | null
+  webhookHandoffRequested?: string | null
   maxMessages?: number
   chatModel?: string | null
   summarizerModel?: string | null
@@ -326,6 +339,7 @@ export type ChatbotSettingsUncheckedCreateInput = {
   systemPrompt: string
   webhookChatStarted?: string | null
   webhookChatAbandoned?: string | null
+  webhookHandoffRequested?: string | null
   maxMessages?: number
   chatModel?: string | null
   summarizerModel?: string | null
@@ -338,6 +352,7 @@ export type ChatbotSettingsUpdateInput = {
   systemPrompt?: Prisma.StringFieldUpdateOperationsInput | string
   webhookChatStarted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   webhookChatAbandoned?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  webhookHandoffRequested?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessages?: Prisma.IntFieldUpdateOperationsInput | number
   chatModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summarizerModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -350,6 +365,7 @@ export type ChatbotSettingsUncheckedUpdateInput = {
   systemPrompt?: Prisma.StringFieldUpdateOperationsInput | string
   webhookChatStarted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   webhookChatAbandoned?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  webhookHandoffRequested?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessages?: Prisma.IntFieldUpdateOperationsInput | number
   chatModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summarizerModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -362,6 +378,7 @@ export type ChatbotSettingsCreateManyInput = {
   systemPrompt: string
   webhookChatStarted?: string | null
   webhookChatAbandoned?: string | null
+  webhookHandoffRequested?: string | null
   maxMessages?: number
   chatModel?: string | null
   summarizerModel?: string | null
@@ -374,6 +391,7 @@ export type ChatbotSettingsUpdateManyMutationInput = {
   systemPrompt?: Prisma.StringFieldUpdateOperationsInput | string
   webhookChatStarted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   webhookChatAbandoned?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  webhookHandoffRequested?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessages?: Prisma.IntFieldUpdateOperationsInput | number
   chatModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summarizerModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -386,6 +404,7 @@ export type ChatbotSettingsUncheckedUpdateManyInput = {
   systemPrompt?: Prisma.StringFieldUpdateOperationsInput | string
   webhookChatStarted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   webhookChatAbandoned?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  webhookHandoffRequested?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessages?: Prisma.IntFieldUpdateOperationsInput | number
   chatModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summarizerModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -398,6 +417,7 @@ export type ChatbotSettingsCountOrderByAggregateInput = {
   systemPrompt?: Prisma.SortOrder
   webhookChatStarted?: Prisma.SortOrder
   webhookChatAbandoned?: Prisma.SortOrder
+  webhookHandoffRequested?: Prisma.SortOrder
   maxMessages?: Prisma.SortOrder
   chatModel?: Prisma.SortOrder
   summarizerModel?: Prisma.SortOrder
@@ -414,6 +434,7 @@ export type ChatbotSettingsMaxOrderByAggregateInput = {
   systemPrompt?: Prisma.SortOrder
   webhookChatStarted?: Prisma.SortOrder
   webhookChatAbandoned?: Prisma.SortOrder
+  webhookHandoffRequested?: Prisma.SortOrder
   maxMessages?: Prisma.SortOrder
   chatModel?: Prisma.SortOrder
   summarizerModel?: Prisma.SortOrder
@@ -426,6 +447,7 @@ export type ChatbotSettingsMinOrderByAggregateInput = {
   systemPrompt?: Prisma.SortOrder
   webhookChatStarted?: Prisma.SortOrder
   webhookChatAbandoned?: Prisma.SortOrder
+  webhookHandoffRequested?: Prisma.SortOrder
   maxMessages?: Prisma.SortOrder
   chatModel?: Prisma.SortOrder
   summarizerModel?: Prisma.SortOrder
@@ -444,6 +466,7 @@ export type ChatbotSettingsSelect<ExtArgs extends runtime.Types.Extensions.Inter
   systemPrompt?: boolean
   webhookChatStarted?: boolean
   webhookChatAbandoned?: boolean
+  webhookHandoffRequested?: boolean
   maxMessages?: boolean
   chatModel?: boolean
   summarizerModel?: boolean
@@ -456,6 +479,7 @@ export type ChatbotSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   systemPrompt?: boolean
   webhookChatStarted?: boolean
   webhookChatAbandoned?: boolean
+  webhookHandoffRequested?: boolean
   maxMessages?: boolean
   chatModel?: boolean
   summarizerModel?: boolean
@@ -468,6 +492,7 @@ export type ChatbotSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   systemPrompt?: boolean
   webhookChatStarted?: boolean
   webhookChatAbandoned?: boolean
+  webhookHandoffRequested?: boolean
   maxMessages?: boolean
   chatModel?: boolean
   summarizerModel?: boolean
@@ -480,6 +505,7 @@ export type ChatbotSettingsSelectScalar = {
   systemPrompt?: boolean
   webhookChatStarted?: boolean
   webhookChatAbandoned?: boolean
+  webhookHandoffRequested?: boolean
   maxMessages?: boolean
   chatModel?: boolean
   summarizerModel?: boolean
@@ -487,7 +513,7 @@ export type ChatbotSettingsSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ChatbotSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "systemPrompt" | "webhookChatStarted" | "webhookChatAbandoned" | "maxMessages" | "chatModel" | "summarizerModel" | "leadGateEnabled" | "updatedAt", ExtArgs["result"]["chatbotSettings"]>
+export type ChatbotSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "systemPrompt" | "webhookChatStarted" | "webhookChatAbandoned" | "webhookHandoffRequested" | "maxMessages" | "chatModel" | "summarizerModel" | "leadGateEnabled" | "updatedAt", ExtArgs["result"]["chatbotSettings"]>
 
 export type $ChatbotSettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ChatbotSettings"
@@ -497,6 +523,7 @@ export type $ChatbotSettingsPayload<ExtArgs extends runtime.Types.Extensions.Int
     systemPrompt: string
     webhookChatStarted: string | null
     webhookChatAbandoned: string | null
+    webhookHandoffRequested: string | null
     maxMessages: number
     chatModel: string | null
     summarizerModel: string | null
@@ -929,6 +956,7 @@ export interface ChatbotSettingsFieldRefs {
   readonly systemPrompt: Prisma.FieldRef<"ChatbotSettings", 'String'>
   readonly webhookChatStarted: Prisma.FieldRef<"ChatbotSettings", 'String'>
   readonly webhookChatAbandoned: Prisma.FieldRef<"ChatbotSettings", 'String'>
+  readonly webhookHandoffRequested: Prisma.FieldRef<"ChatbotSettings", 'String'>
   readonly maxMessages: Prisma.FieldRef<"ChatbotSettings", 'Int'>
   readonly chatModel: Prisma.FieldRef<"ChatbotSettings", 'String'>
   readonly summarizerModel: Prisma.FieldRef<"ChatbotSettings", 'String'>

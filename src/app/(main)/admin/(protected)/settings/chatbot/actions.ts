@@ -22,6 +22,11 @@ const schema = z.object({
     .trim()
     .transform((v) => v || null)
     .pipe(z.string().url("Enter a valid URL").nullable()),
+  webhookHandoffRequested: z
+    .string()
+    .trim()
+    .transform((v) => v || null)
+    .pipe(z.string().url("Enter a valid URL").nullable()),
   maxMessages: z.coerce.number().int().min(5, "Min 5 messages").max(200, "Max 200 messages"),
   chatModel: z.string().refine((v) => allowedModels.includes(v), "Invalid model"),
   summarizerModel: z.string().refine((v) => allowedModels.includes(v), "Invalid model"),
@@ -38,6 +43,7 @@ export async function updateChatbotSettings(
     systemPrompt: formData.get("systemPrompt"),
     webhookChatStarted: formData.get("webhookChatStarted"),
     webhookChatAbandoned: formData.get("webhookChatAbandoned"),
+    webhookHandoffRequested: formData.get("webhookHandoffRequested"),
     maxMessages: formData.get("maxMessages"),
     chatModel: formData.get("chatModel"),
     summarizerModel: formData.get("summarizerModel"),
@@ -48,13 +54,13 @@ export async function updateChatbotSettings(
     return { status: "error", message: "Please fix the highlighted fields.", fieldErrors: parsed.error.flatten().fieldErrors };
   }
 
-  const { systemPrompt, webhookChatStarted, webhookChatAbandoned, maxMessages, chatModel, summarizerModel, leadGateEnabled } = parsed.data;
+  const { systemPrompt, webhookChatStarted, webhookChatAbandoned, webhookHandoffRequested, maxMessages, chatModel, summarizerModel, leadGateEnabled } = parsed.data;
   const existing = await prisma.chatbotSettings.findFirst();
 
   await prisma.chatbotSettings.upsert({
     where: { id: existing?.id ?? "00000000-0000-0000-0000-000000000000" },
-    update: { systemPrompt, webhookChatStarted, webhookChatAbandoned, maxMessages, chatModel, summarizerModel, leadGateEnabled },
-    create: { systemPrompt, webhookChatStarted, webhookChatAbandoned, maxMessages, chatModel, summarizerModel, leadGateEnabled },
+    update: { systemPrompt, webhookChatStarted, webhookChatAbandoned, webhookHandoffRequested, maxMessages, chatModel, summarizerModel, leadGateEnabled },
+    create: { systemPrompt, webhookChatStarted, webhookChatAbandoned, webhookHandoffRequested, maxMessages, chatModel, summarizerModel, leadGateEnabled },
   });
 
   revalidatePath("/admin/settings/chatbot");
@@ -179,6 +185,64 @@ export async function testChatAbandonedWebhook(
     }
 
     return { status: "success", message: "Test Chat Abandoned message sent to Slack (with dummy AI summary)." };
+  } catch {
+    return { status: "error", message: "Failed to reach Slack. Check your webhook URL." };
+  }
+}
+
+export async function testHandoffWebhook(
+  _prevState: TestWebhookState,
+): Promise<TestWebhookState> {
+  await verifyAdminSession();
+
+  const settings = await getChatbotSettings();
+  if (!settings.webhookHandoffRequested) {
+    return { status: "error", message: "No Slack webhook URL saved for Handoff Requested. Save one below first." };
+  }
+
+  try {
+    const res = await sendSlackTest(settings.webhookHandoffRequested, [
+      {
+        type: "header",
+        text: { type: "plain_text", text: "🚨 Customer Wants to Talk to a Human (Test)", emoji: true },
+      },
+      {
+        type: "section",
+        fields: [
+          { type: "mrkdwn", text: "*Name:*\nJane Doe" },
+          { type: "mrkdwn", text: "*Email:*\njane@example.com" },
+          { type: "mrkdwn", text: "*Phone:*\n+1 555-000-1234" },
+          { type: "mrkdwn", text: "*Product:*\nGuestBox Pro" },
+        ],
+      },
+      {
+        type: "section",
+        text: { type: "mrkdwn", text: "*Reason:*\nI want to discuss volume pricing for 15 properties." },
+      },
+      {
+        type: "actions",
+        elements: [
+          {
+            type: "button",
+            text: { type: "plain_text", text: "View Chat Log", emoji: true },
+            url: `${APP_URL}/admin/chat-logs`,
+            style: "danger",
+          },
+        ],
+      },
+      {
+        type: "context",
+        elements: [
+          { type: "mrkdwn", text: "🔔 This is a test message from GuestBox admin" },
+        ],
+      },
+    ]);
+
+    if (!res.ok) {
+      return { status: "error", message: `Slack returned ${res.status}. Check your webhook URL.` };
+    }
+
+    return { status: "success", message: "Test Handoff Requested message sent to Slack." };
   } catch {
     return { status: "error", message: "Failed to reach Slack. Check your webhook URL." };
   }

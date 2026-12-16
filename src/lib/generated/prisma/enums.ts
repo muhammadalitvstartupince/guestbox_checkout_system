@@ -75,7 +75,9 @@ export type ChatLayout = (typeof ChatLayout)[keyof typeof ChatLayout]
 export const ChatConversationStatus = {
   active: 'active',
   completed: 'completed',
-  abandoned: 'abandoned'
+  abandoned: 'abandoned',
+  waiting_for_agent: 'waiting_for_agent',
+  contacted: 'contacted'
 } as const
 
 export type ChatConversationStatus = (typeof ChatConversationStatus)[keyof typeof ChatConversationStatus]

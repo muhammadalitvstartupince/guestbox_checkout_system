@@ -74,6 +74,8 @@ enum ChatConversationStatus {
   active
   completed
   abandoned
+  waiting_for_agent
+  contacted
 
   @@map("chat_conversation_status")
 }
@@ -735,6 +737,7 @@ model ChatbotSettings {
   systemPrompt            String   @map("system_prompt")
   webhookChatStarted      String?  @map("webhook_chat_started")
   webhookChatAbandoned    String?  @map("webhook_chat_abandoned")
+  webhookHandoffRequested String?  @map("webhook_handoff_requested")
   maxMessages             Int      @default(50) @map("max_messages")
   chatModel               String?  @map("chat_model")
   summarizerModel         String?  @map("summarizer_model")
@@ -766,9 +769,12 @@ model ChatConversation {
 
   startedAt       DateTime                @default(now()) @map("started_at")
   lastMessageAt   DateTime                @default(now()) @map("last_message_at")
+  handoffRequestedAt    DateTime?               @map("handoff_requested_at")
+  contactedAt           DateTime?               @map("contacted_at")
   abandonedAt           DateTime?               @map("abandoned_at")
   abandonedNotifiedAt   DateTime?               @map("abandoned_notified_at")
   completedAt           DateTime?               @map("completed_at")
+  adminNotes            String?                 @map("admin_notes")
 
   messages        ChatMessage[]
 

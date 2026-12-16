@@ -1,11 +1,14 @@
 import Link from "next/link";
-import { verifyAdminSession } from "@/lib/auth/dal";
+import { verifySession } from "@/lib/auth/dal";
 import { prisma } from "@/lib/db/client";
+import type { ChatConversationStatus } from "@/lib/generated/prisma/client";
 
 function statusBadge(status: string) {
   switch (status) {
     case "completed": return { label: "Completed", cls: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400" };
     case "abandoned": return { label: "Abandoned", cls: "bg-red-100 text-red-800 dark:bg-red-500/10 dark:text-red-400" };
+    case "waiting_for_agent": return { label: "Waiting", cls: "bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-400" };
+    case "contacted": return { label: "Contacted", cls: "bg-purple-100 text-purple-800 dark:bg-purple-500/10 dark:text-purple-400" };
     default: return { label: "Active", cls: "bg-blue-100 text-blue-800 dark:bg-blue-500/10 dark:text-blue-400" };
   }
 }
@@ -15,44 +18,54 @@ export default async function AdminChatLogsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  await verifyAdminSession();
+  await verifySession();
   const params = await searchParams;
   const filter = (params.filter as string) ?? "all";
+  const page = Math.max(1, parseInt((params.page as string) ?? "1", 10) || 1);
+  const perPage = 25;
 
-  const where = filter === "abandoned"
-    ? { status: "abandoned" as const }
-    : filter === "completed"
-      ? { status: "completed" as const }
-      : filter === "active"
-        ? { status: "active" as const }
-        : {};
+  const statusMap: Record<string, { status: ChatConversationStatus }> = {
+    abandoned: { status: "abandoned" },
+    completed: { status: "completed" },
+    active: { status: "active" },
+    waiting: { status: "waiting_for_agent" },
+    contacted: { status: "contacted" },
+  };
+  const where = statusMap[filter] ?? {};
 
-  const [conversations, stats] = await Promise.all([
+  const [conversations, filteredCount, stats] = await Promise.all([
     prisma.chatConversation.findMany({
       where,
       orderBy: { startedAt: "desc" },
-      take: 100,
+      skip: (page - 1) * perPage,
+      take: perPage,
       include: {
         checkoutPage: { select: { title: true } },
         order: { select: { id: true, status: true } },
         _count: { select: { messages: true } },
       },
     }),
+    prisma.chatConversation.count({ where }),
     prisma.$transaction([
       prisma.chatConversation.count(),
       prisma.chatConversation.count({ where: { status: "completed" } }),
       prisma.chatConversation.count({ where: { status: "abandoned" } }),
       prisma.chatConversation.count({ where: { status: "active" } }),
+      prisma.chatConversation.count({ where: { status: "waiting_for_agent" } }),
+      prisma.chatConversation.count({ where: { status: "contacted" } }),
       prisma.chatConversation.count({ where: { orderId: { not: null } } }),
     ]),
   ]);
 
-  const [totalCount, completedCount, abandonedCount, activeCount, withOrderCount] = stats;
+  const [totalCount, completedCount, abandonedCount, activeCount, waitingCount, contactedCount, withOrderCount] = stats;
   const completionRate = totalCount > 0 ? Math.round((withOrderCount / totalCount) * 100) : 0;
+  const totalPages = Math.max(1, Math.ceil(filteredCount / perPage));
 
   const filters = [
     { key: "all", label: "All", count: totalCount },
     { key: "active", label: "Active", count: activeCount },
+    { key: "waiting", label: "Waiting", count: waitingCount },
+    { key: "contacted", label: "Contacted", count: contactedCount },
     { key: "abandoned", label: "Abandoned", count: abandonedCount },
     { key: "completed", label: "Completed", count: completedCount },
   ];
@@ -148,6 +161,57 @@ export default async function AdminChatLogsPage({
           </tbody>
         </table>
       </div>
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="mt-4 flex items-center justify-between text-sm">
+          <span className="text-zinc-500 dark:text-zinc-400">
+            Showing {(page - 1) * perPage + 1}–{Math.min(page * perPage, filteredCount)} of {filteredCount}
+          </span>
+          <div className="flex gap-1">
+            {page > 1 && (
+              <Link
+                href={`/admin/chat-logs?${new URLSearchParams({ ...(filter !== "all" ? { filter } : {}), page: String(page - 1) }).toString()}`}
+                className="rounded-lg border border-zinc-200 px-3 py-1.5 text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              >
+                Previous
+              </Link>
+            )}
+            {Array.from({ length: totalPages }, (_, i) => i + 1)
+              .filter((p) => p === 1 || p === totalPages || Math.abs(p - page) <= 2)
+              .reduce<(number | "...")[]>((acc, p, i, arr) => {
+                if (i > 0 && p - (arr[i - 1] ?? 0) > 1) acc.push("...");
+                acc.push(p);
+                return acc;
+              }, [])
+              .map((p, i) =>
+                p === "..." ? (
+                  <span key={`dot-${i}`} className="px-2 py-1.5 text-zinc-400">...</span>
+                ) : (
+                  <Link
+                    key={p}
+                    href={`/admin/chat-logs?${new URLSearchParams({ ...(filter !== "all" ? { filter } : {}), ...(p !== 1 ? { page: String(p) } : {}) }).toString()}`}
+                    className={`rounded-lg px-3 py-1.5 ${
+                      p === page
+                        ? "bg-indigo-600 text-white"
+                        : "border border-zinc-200 text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                    }`}
+                  >
+                    {p}
+                  </Link>
+                )
+              )}
+            {page < totalPages && (
+              <Link
+                href={`/admin/chat-logs?${new URLSearchParams({ ...(filter !== "all" ? { filter } : {}), page: String(page + 1) }).toString()}`}
+                className="rounded-lg border border-zinc-200 px-3 py-1.5 text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              >
+                Next
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

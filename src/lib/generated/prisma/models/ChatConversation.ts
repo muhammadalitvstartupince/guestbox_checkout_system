@@ -37,9 +37,12 @@ export type ChatConversationMinAggregateOutputType = {
   phone: string | null
   startedAt: Date | null
   lastMessageAt: Date | null
+  handoffRequestedAt: Date | null
+  contactedAt: Date | null
   abandonedAt: Date | null
   abandonedNotifiedAt: Date | null
   completedAt: Date | null
+  adminNotes: string | null
 }
 
 export type ChatConversationMaxAggregateOutputType = {
@@ -55,9 +58,12 @@ export type ChatConversationMaxAggregateOutputType = {
   phone: string | null
   startedAt: Date | null
   lastMessageAt: Date | null
+  handoffRequestedAt: Date | null
+  contactedAt: Date | null
   abandonedAt: Date | null
   abandonedNotifiedAt: Date | null
   completedAt: Date | null
+  adminNotes: string | null
 }
 
 export type ChatConversationCountAggregateOutputType = {
@@ -75,9 +81,12 @@ export type ChatConversationCountAggregateOutputType = {
   metadata: number
   startedAt: number
   lastMessageAt: number
+  handoffRequestedAt: number
+  contactedAt: number
   abandonedAt: number
   abandonedNotifiedAt: number
   completedAt: number
+  adminNotes: number
   _all: number
 }
 
@@ -95,9 +104,12 @@ export type ChatConversationMinAggregateInputType = {
   phone?: true
   startedAt?: true
   lastMessageAt?: true
+  handoffRequestedAt?: true
+  contactedAt?: true
   abandonedAt?: true
   abandonedNotifiedAt?: true
   completedAt?: true
+  adminNotes?: true
 }
 
 export type ChatConversationMaxAggregateInputType = {
@@ -113,9 +125,12 @@ export type ChatConversationMaxAggregateInputType = {
   phone?: true
   startedAt?: true
   lastMessageAt?: true
+  handoffRequestedAt?: true
+  contactedAt?: true
   abandonedAt?: true
   abandonedNotifiedAt?: true
   completedAt?: true
+  adminNotes?: true
 }
 
 export type ChatConversationCountAggregateInputType = {
@@ -133,9 +148,12 @@ export type ChatConversationCountAggregateInputType = {
   metadata?: true
   startedAt?: true
   lastMessageAt?: true
+  handoffRequestedAt?: true
+  contactedAt?: true
   abandonedAt?: true
   abandonedNotifiedAt?: true
   completedAt?: true
+  adminNotes?: true
   _all?: true
 }
 
@@ -226,9 +244,12 @@ export type ChatConversationGroupByOutputType = {
   metadata: runtime.JsonValue | null
   startedAt: Date
   lastMessageAt: Date
+  handoffRequestedAt: Date | null
+  contactedAt: Date | null
   abandonedAt: Date | null
   abandonedNotifiedAt: Date | null
   completedAt: Date | null
+  adminNotes: string | null
   _count: ChatConversationCountAggregateOutputType | null
   _min: ChatConversationMinAggregateOutputType | null
   _max: ChatConversationMaxAggregateOutputType | null
@@ -267,9 +288,12 @@ export type ChatConversationWhereInput = {
   metadata?: Prisma.JsonNullableFilter<"ChatConversation">
   startedAt?: Prisma.DateTimeFilter<"ChatConversation"> | Date | string
   lastMessageAt?: Prisma.DateTimeFilter<"ChatConversation"> | Date | string
+  handoffRequestedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
+  contactedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
   abandonedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
   abandonedNotifiedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
+  adminNotes?: Prisma.StringNullableFilter<"ChatConversation"> | string | null
   checkoutPage?: Prisma.XOR<Prisma.CheckoutPageScalarRelationFilter, Prisma.CheckoutPageWhereInput>
   order?: Prisma.XOR<Prisma.OrderNullableScalarRelationFilter, Prisma.OrderWhereInput> | null
   messages?: Prisma.ChatMessageListRelationFilter
@@ -290,9 +314,12 @@ export type ChatConversationOrderByWithRelationInput = {
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   lastMessageAt?: Prisma.SortOrder
+  handoffRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   abandonedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   abandonedNotifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  adminNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   checkoutPage?: Prisma.CheckoutPageOrderByWithRelationInput
   order?: Prisma.OrderOrderByWithRelationInput
   messages?: Prisma.ChatMessageOrderByRelationAggregateInput
@@ -316,9 +343,12 @@ export type ChatConversationWhereUniqueInput = Prisma.AtLeast<{
   metadata?: Prisma.JsonNullableFilter<"ChatConversation">
   startedAt?: Prisma.DateTimeFilter<"ChatConversation"> | Date | string
   lastMessageAt?: Prisma.DateTimeFilter<"ChatConversation"> | Date | string
+  handoffRequestedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
+  contactedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
   abandonedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
   abandonedNotifiedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
+  adminNotes?: Prisma.StringNullableFilter<"ChatConversation"> | string | null
   checkoutPage?: Prisma.XOR<Prisma.CheckoutPageScalarRelationFilter, Prisma.CheckoutPageWhereInput>
   order?: Prisma.XOR<Prisma.OrderNullableScalarRelationFilter, Prisma.OrderWhereInput> | null
   messages?: Prisma.ChatMessageListRelationFilter
@@ -339,9 +369,12 @@ export type ChatConversationOrderByWithAggregationInput = {
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   lastMessageAt?: Prisma.SortOrder
+  handoffRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   abandonedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   abandonedNotifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  adminNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ChatConversationCountOrderByAggregateInput
   _max?: Prisma.ChatConversationMaxOrderByAggregateInput
   _min?: Prisma.ChatConversationMinOrderByAggregateInput
@@ -365,9 +398,12 @@ export type ChatConversationScalarWhereWithAggregatesInput = {
   metadata?: Prisma.JsonNullableWithAggregatesFilter<"ChatConversation">
   startedAt?: Prisma.DateTimeWithAggregatesFilter<"ChatConversation"> | Date | string
   lastMessageAt?: Prisma.DateTimeWithAggregatesFilter<"ChatConversation"> | Date | string
+  handoffRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChatConversation"> | Date | string | null
+  contactedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChatConversation"> | Date | string | null
   abandonedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChatConversation"> | Date | string | null
   abandonedNotifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChatConversation"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ChatConversation"> | Date | string | null
+  adminNotes?: Prisma.StringNullableWithAggregatesFilter<"ChatConversation"> | string | null
 }
 
 export type ChatConversationCreateInput = {
@@ -383,9 +419,12 @@ export type ChatConversationCreateInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Date | string
   lastMessageAt?: Date | string
+  handoffRequestedAt?: Date | string | null
+  contactedAt?: Date | string | null
   abandonedAt?: Date | string | null
   abandonedNotifiedAt?: Date | string | null
   completedAt?: Date | string | null
+  adminNotes?: string | null
   checkoutPage: Prisma.CheckoutPageCreateNestedOneWithoutChatConversationsInput
   order?: Prisma.OrderCreateNestedOneWithoutChatConversationsInput
   messages?: Prisma.ChatMessageCreateNestedManyWithoutConversationInput
@@ -406,9 +445,12 @@ export type ChatConversationUncheckedCreateInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Date | string
   lastMessageAt?: Date | string
+  handoffRequestedAt?: Date | string | null
+  contactedAt?: Date | string | null
   abandonedAt?: Date | string | null
   abandonedNotifiedAt?: Date | string | null
   completedAt?: Date | string | null
+  adminNotes?: string | null
   messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutConversationInput
 }
 
@@ -425,9 +467,12 @@ export type ChatConversationUpdateInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  handoffRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  contactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkoutPage?: Prisma.CheckoutPageUpdateOneRequiredWithoutChatConversationsNestedInput
   order?: Prisma.OrderUpdateOneWithoutChatConversationsNestedInput
   messages?: Prisma.ChatMessageUpdateManyWithoutConversationNestedInput
@@ -448,9 +493,12 @@ export type ChatConversationUncheckedUpdateInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  handoffRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  contactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutConversationNestedInput
 }
 
@@ -469,9 +517,12 @@ export type ChatConversationCreateManyInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Date | string
   lastMessageAt?: Date | string
+  handoffRequestedAt?: Date | string | null
+  contactedAt?: Date | string | null
   abandonedAt?: Date | string | null
   abandonedNotifiedAt?: Date | string | null
   completedAt?: Date | string | null
+  adminNotes?: string | null
 }
 
 export type ChatConversationUpdateManyMutationInput = {
@@ -487,9 +538,12 @@ export type ChatConversationUpdateManyMutationInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  handoffRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  contactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ChatConversationUncheckedUpdateManyInput = {
@@ -507,9 +561,12 @@ export type ChatConversationUncheckedUpdateManyInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  handoffRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  contactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ChatConversationListRelationFilter = {
@@ -537,9 +594,12 @@ export type ChatConversationCountOrderByAggregateInput = {
   metadata?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   lastMessageAt?: Prisma.SortOrder
+  handoffRequestedAt?: Prisma.SortOrder
+  contactedAt?: Prisma.SortOrder
   abandonedAt?: Prisma.SortOrder
   abandonedNotifiedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  adminNotes?: Prisma.SortOrder
 }
 
 export type ChatConversationMaxOrderByAggregateInput = {
@@ -555,9 +615,12 @@ export type ChatConversationMaxOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   lastMessageAt?: Prisma.SortOrder
+  handoffRequestedAt?: Prisma.SortOrder
+  contactedAt?: Prisma.SortOrder
   abandonedAt?: Prisma.SortOrder
   abandonedNotifiedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  adminNotes?: Prisma.SortOrder
 }
 
 export type ChatConversationMinOrderByAggregateInput = {
@@ -573,9 +636,12 @@ export type ChatConversationMinOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   lastMessageAt?: Prisma.SortOrder
+  handoffRequestedAt?: Prisma.SortOrder
+  contactedAt?: Prisma.SortOrder
   abandonedAt?: Prisma.SortOrder
   abandonedNotifiedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  adminNotes?: Prisma.SortOrder
 }
 
 export type ChatConversationScalarRelationFilter = {
@@ -702,9 +768,12 @@ export type ChatConversationCreateWithoutCheckoutPageInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Date | string
   lastMessageAt?: Date | string
+  handoffRequestedAt?: Date | string | null
+  contactedAt?: Date | string | null
   abandonedAt?: Date | string | null
   abandonedNotifiedAt?: Date | string | null
   completedAt?: Date | string | null
+  adminNotes?: string | null
   order?: Prisma.OrderCreateNestedOneWithoutChatConversationsInput
   messages?: Prisma.ChatMessageCreateNestedManyWithoutConversationInput
 }
@@ -723,9 +792,12 @@ export type ChatConversationUncheckedCreateWithoutCheckoutPageInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Date | string
   lastMessageAt?: Date | string
+  handoffRequestedAt?: Date | string | null
+  contactedAt?: Date | string | null
   abandonedAt?: Date | string | null
   abandonedNotifiedAt?: Date | string | null
   completedAt?: Date | string | null
+  adminNotes?: string | null
   messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutConversationInput
 }
 
@@ -773,9 +845,12 @@ export type ChatConversationScalarWhereInput = {
   metadata?: Prisma.JsonNullableFilter<"ChatConversation">
   startedAt?: Prisma.DateTimeFilter<"ChatConversation"> | Date | string
   lastMessageAt?: Prisma.DateTimeFilter<"ChatConversation"> | Date | string
+  handoffRequestedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
+  contactedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
   abandonedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
   abandonedNotifiedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"ChatConversation"> | Date | string | null
+  adminNotes?: Prisma.StringNullableFilter<"ChatConversation"> | string | null
 }
 
 export type ChatConversationCreateWithoutOrderInput = {
@@ -791,9 +866,12 @@ export type ChatConversationCreateWithoutOrderInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Date | string
   lastMessageAt?: Date | string
+  handoffRequestedAt?: Date | string | null
+  contactedAt?: Date | string | null
   abandonedAt?: Date | string | null
   abandonedNotifiedAt?: Date | string | null
   completedAt?: Date | string | null
+  adminNotes?: string | null
   checkoutPage: Prisma.CheckoutPageCreateNestedOneWithoutChatConversationsInput
   messages?: Prisma.ChatMessageCreateNestedManyWithoutConversationInput
 }
@@ -812,9 +890,12 @@ export type ChatConversationUncheckedCreateWithoutOrderInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Date | string
   lastMessageAt?: Date | string
+  handoffRequestedAt?: Date | string | null
+  contactedAt?: Date | string | null
   abandonedAt?: Date | string | null
   abandonedNotifiedAt?: Date | string | null
   completedAt?: Date | string | null
+  adminNotes?: string | null
   messages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutConversationInput
 }
 
@@ -857,9 +938,12 @@ export type ChatConversationCreateWithoutMessagesInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Date | string
   lastMessageAt?: Date | string
+  handoffRequestedAt?: Date | string | null
+  contactedAt?: Date | string | null
   abandonedAt?: Date | string | null
   abandonedNotifiedAt?: Date | string | null
   completedAt?: Date | string | null
+  adminNotes?: string | null
   checkoutPage: Prisma.CheckoutPageCreateNestedOneWithoutChatConversationsInput
   order?: Prisma.OrderCreateNestedOneWithoutChatConversationsInput
 }
@@ -879,9 +963,12 @@ export type ChatConversationUncheckedCreateWithoutMessagesInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Date | string
   lastMessageAt?: Date | string
+  handoffRequestedAt?: Date | string | null
+  contactedAt?: Date | string | null
   abandonedAt?: Date | string | null
   abandonedNotifiedAt?: Date | string | null
   completedAt?: Date | string | null
+  adminNotes?: string | null
 }
 
 export type ChatConversationCreateOrConnectWithoutMessagesInput = {
@@ -913,9 +1000,12 @@ export type ChatConversationUpdateWithoutMessagesInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  handoffRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  contactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkoutPage?: Prisma.CheckoutPageUpdateOneRequiredWithoutChatConversationsNestedInput
   order?: Prisma.OrderUpdateOneWithoutChatConversationsNestedInput
 }
@@ -935,9 +1025,12 @@ export type ChatConversationUncheckedUpdateWithoutMessagesInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  handoffRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  contactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ChatConversationCreateManyCheckoutPageInput = {
@@ -954,9 +1047,12 @@ export type ChatConversationCreateManyCheckoutPageInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Date | string
   lastMessageAt?: Date | string
+  handoffRequestedAt?: Date | string | null
+  contactedAt?: Date | string | null
   abandonedAt?: Date | string | null
   abandonedNotifiedAt?: Date | string | null
   completedAt?: Date | string | null
+  adminNotes?: string | null
 }
 
 export type ChatConversationUpdateWithoutCheckoutPageInput = {
@@ -972,9 +1068,12 @@ export type ChatConversationUpdateWithoutCheckoutPageInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  handoffRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  contactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.OrderUpdateOneWithoutChatConversationsNestedInput
   messages?: Prisma.ChatMessageUpdateManyWithoutConversationNestedInput
 }
@@ -993,9 +1092,12 @@ export type ChatConversationUncheckedUpdateWithoutCheckoutPageInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  handoffRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  contactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutConversationNestedInput
 }
 
@@ -1013,9 +1115,12 @@ export type ChatConversationUncheckedUpdateManyWithoutCheckoutPageInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  handoffRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  contactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ChatConversationCreateManyOrderInput = {
@@ -1032,9 +1137,12 @@ export type ChatConversationCreateManyOrderInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Date | string
   lastMessageAt?: Date | string
+  handoffRequestedAt?: Date | string | null
+  contactedAt?: Date | string | null
   abandonedAt?: Date | string | null
   abandonedNotifiedAt?: Date | string | null
   completedAt?: Date | string | null
+  adminNotes?: string | null
 }
 
 export type ChatConversationUpdateWithoutOrderInput = {
@@ -1050,9 +1158,12 @@ export type ChatConversationUpdateWithoutOrderInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  handoffRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  contactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkoutPage?: Prisma.CheckoutPageUpdateOneRequiredWithoutChatConversationsNestedInput
   messages?: Prisma.ChatMessageUpdateManyWithoutConversationNestedInput
 }
@@ -1071,9 +1182,12 @@ export type ChatConversationUncheckedUpdateWithoutOrderInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  handoffRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  contactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   messages?: Prisma.ChatMessageUncheckedUpdateManyWithoutConversationNestedInput
 }
 
@@ -1091,9 +1205,12 @@ export type ChatConversationUncheckedUpdateManyWithoutOrderInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastMessageAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  handoffRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  contactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   abandonedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1142,9 +1259,12 @@ export type ChatConversationSelect<ExtArgs extends runtime.Types.Extensions.Inte
   metadata?: boolean
   startedAt?: boolean
   lastMessageAt?: boolean
+  handoffRequestedAt?: boolean
+  contactedAt?: boolean
   abandonedAt?: boolean
   abandonedNotifiedAt?: boolean
   completedAt?: boolean
+  adminNotes?: boolean
   checkoutPage?: boolean | Prisma.CheckoutPageDefaultArgs<ExtArgs>
   order?: boolean | Prisma.ChatConversation$orderArgs<ExtArgs>
   messages?: boolean | Prisma.ChatConversation$messagesArgs<ExtArgs>
@@ -1166,9 +1286,12 @@ export type ChatConversationSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   metadata?: boolean
   startedAt?: boolean
   lastMessageAt?: boolean
+  handoffRequestedAt?: boolean
+  contactedAt?: boolean
   abandonedAt?: boolean
   abandonedNotifiedAt?: boolean
   completedAt?: boolean
+  adminNotes?: boolean
   checkoutPage?: boolean | Prisma.CheckoutPageDefaultArgs<ExtArgs>
   order?: boolean | Prisma.ChatConversation$orderArgs<ExtArgs>
 }, ExtArgs["result"]["chatConversation"]>
@@ -1188,9 +1311,12 @@ export type ChatConversationSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   metadata?: boolean
   startedAt?: boolean
   lastMessageAt?: boolean
+  handoffRequestedAt?: boolean
+  contactedAt?: boolean
   abandonedAt?: boolean
   abandonedNotifiedAt?: boolean
   completedAt?: boolean
+  adminNotes?: boolean
   checkoutPage?: boolean | Prisma.CheckoutPageDefaultArgs<ExtArgs>
   order?: boolean | Prisma.ChatConversation$orderArgs<ExtArgs>
 }, ExtArgs["result"]["chatConversation"]>
@@ -1210,12 +1336,15 @@ export type ChatConversationSelectScalar = {
   metadata?: boolean
   startedAt?: boolean
   lastMessageAt?: boolean
+  handoffRequestedAt?: boolean
+  contactedAt?: boolean
   abandonedAt?: boolean
   abandonedNotifiedAt?: boolean
   completedAt?: boolean
+  adminNotes?: boolean
 }
 
-export type ChatConversationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "checkoutPageId" | "orderId" | "sessionId" | "status" | "outcome" | "firstName" | "lastName" | "email" | "phone" | "collectedData" | "metadata" | "startedAt" | "lastMessageAt" | "abandonedAt" | "abandonedNotifiedAt" | "completedAt", ExtArgs["result"]["chatConversation"]>
+export type ChatConversationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "checkoutPageId" | "orderId" | "sessionId" | "status" | "outcome" | "firstName" | "lastName" | "email" | "phone" | "collectedData" | "metadata" | "startedAt" | "lastMessageAt" | "handoffRequestedAt" | "contactedAt" | "abandonedAt" | "abandonedNotifiedAt" | "completedAt" | "adminNotes", ExtArgs["result"]["chatConversation"]>
 export type ChatConversationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   checkoutPage?: boolean | Prisma.CheckoutPageDefaultArgs<ExtArgs>
   order?: boolean | Prisma.ChatConversation$orderArgs<ExtArgs>
@@ -1253,9 +1382,12 @@ export type $ChatConversationPayload<ExtArgs extends runtime.Types.Extensions.In
     metadata: runtime.JsonValue | null
     startedAt: Date
     lastMessageAt: Date
+    handoffRequestedAt: Date | null
+    contactedAt: Date | null
     abandonedAt: Date | null
     abandonedNotifiedAt: Date | null
     completedAt: Date | null
+    adminNotes: string | null
   }, ExtArgs["result"]["chatConversation"]>
   composites: {}
 }
@@ -1696,9 +1828,12 @@ export interface ChatConversationFieldRefs {
   readonly metadata: Prisma.FieldRef<"ChatConversation", 'Json'>
   readonly startedAt: Prisma.FieldRef<"ChatConversation", 'DateTime'>
   readonly lastMessageAt: Prisma.FieldRef<"ChatConversation", 'DateTime'>
+  readonly handoffRequestedAt: Prisma.FieldRef<"ChatConversation", 'DateTime'>
+  readonly contactedAt: Prisma.FieldRef<"ChatConversation", 'DateTime'>
   readonly abandonedAt: Prisma.FieldRef<"ChatConversation", 'DateTime'>
   readonly abandonedNotifiedAt: Prisma.FieldRef<"ChatConversation", 'DateTime'>
   readonly completedAt: Prisma.FieldRef<"ChatConversation", 'DateTime'>
+  readonly adminNotes: Prisma.FieldRef<"ChatConversation", 'String'>
 }
     
 

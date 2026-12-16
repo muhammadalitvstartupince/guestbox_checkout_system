@@ -9,6 +9,7 @@ interface Defaults {
   systemPrompt: string;
   webhookChatStarted: string;
   webhookChatAbandoned: string;
+  webhookHandoffRequested: string;
   maxMessages: number;
   chatModel: string;
   summarizerModel: string;
@@ -82,6 +83,26 @@ export function ChatbotSettingsForm({ defaults }: { defaults: Defaults }) {
             </p>
             {state.fieldErrors?.webhookChatAbandoned?.[0] && (
               <p className="mt-1 text-sm text-red-600 dark:text-red-400">{state.fieldErrors.webhookChatAbandoned[0]}</p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="webhookHandoffRequested" className={labelClass}>
+              Human Agent Requested — Slack Webhook URL
+            </label>
+            <input
+              id="webhookHandoffRequested"
+              name="webhookHandoffRequested"
+              type="url"
+              defaultValue={defaults.webhookHandoffRequested}
+              placeholder="https://hooks.slack.com/services/..."
+              className={inputClass}
+            />
+            <p className="mt-1 text-xs text-zinc-400 dark:text-zinc-500">
+              Posts to Slack when a customer asks to talk to a human. Includes name, phone, reason, and a link to the chat log.
+            </p>
+            {state.fieldErrors?.webhookHandoffRequested?.[0] && (
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">{state.fieldErrors.webhookHandoffRequested[0]}</p>
             )}
           </div>
         </div>

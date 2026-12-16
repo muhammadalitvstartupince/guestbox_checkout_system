@@ -268,6 +268,11 @@ export function ChatWidget({ checkoutPageId, checkoutContext, embedded = false, 
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
+  const [waitingForAgent, setWaitingForAgent] = useState(false);
+  const [showHandoffForm, setShowHandoffForm] = useState(false);
+  const [handoffForm, setHandoffForm] = useState({ name: "", phone: "", reason: "" });
+  const [handoffSubmitting, setHandoffSubmitting] = useState(false);
+  const [waitTimeMinutes, setWaitTimeMinutes] = useState(5);
   const [sessionId] = useState(() => typeof crypto !== "undefined" ? crypto.randomUUID() : Math.random().toString(36));
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -445,6 +450,15 @@ export function ChatWidget({ checkoutPageId, checkoutContext, embedded = false, 
       return;
     }
 
+    // Intercept "talk to a human" typed in chat
+    const lower = text.toLowerCase();
+    if (/\b(talk to (a )?human|speak to someone|real person|live agent|representative|connect me|human agent)\b/.test(lower)) {
+      setMessages((prev) => [...prev, { role: "user", content: text }]);
+      setInput("");
+      handleTalkToHuman();
+      return;
+    }
+
     // Intercept validation checks
     if (text === "__check_address__") {
       const b = getChatBridge();
@@ -497,6 +511,9 @@ export function ChatWidget({ checkoutPageId, checkoutContext, embedded = false, 
       if (data.toolCalls) {
         executeToolCalls(data.toolCalls);
       }
+      if (data.waiting) {
+        setWaitingForAgent(true);
+      }
     } catch {
       setMessages((prev) => [...prev, { role: "assistant", content: "Sorry, something went wrong. Please try again." }]);
     } finally {
@@ -509,9 +526,43 @@ export function ChatWidget({ checkoutPageId, checkoutContext, embedded = false, 
   }
 
   function handleTalkToHuman() {
-    setMessages(prev => [...prev,
-      { role: "assistant", content: "For sales and orders, email [sales@guestbox.tv](mailto:sales@guestbox.tv). For an existing order, email [support@guestbox.tv](mailto:support@guestbox.tv). You can also use Live Chat on the form, or book a demo." },
-    ]);
+    // Pre-fill from lead gate if available
+    const name = [leadForm.firstName, leadForm.lastName].filter(Boolean).join(" ");
+    const phone = leadForm.phoneNumber || "";
+    setHandoffForm({ name, phone, reason: "" });
+    setMessages((prev) => [...prev, { role: "assistant", content: "No problem! Fill in your details below and our team will reach out to you right away." }]);
+    setShowHandoffForm(true);
+  }
+
+  async function handleHandoffSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!handoffForm.name || !handoffForm.phone) return;
+    setHandoffSubmitting(true);
+
+    let cid = conversationId;
+    if (!cid) {
+      cid = await ensureConversation();
+      if (!cid) { setHandoffSubmitting(false); return; }
+    }
+
+    try {
+      const res = await fetch("/api/chat/handoff", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ conversationId: cid, name: handoffForm.name, phone: handoffForm.phone, reason: handoffForm.reason }),
+      });
+      const data = await res.json();
+      setShowHandoffForm(false);
+      setWaitTimeMinutes(Math.floor(Math.random() * 4) + 2);
+      setWaitingForAgent(true);
+      if (data.reply) {
+        setMessages((prev) => [...prev, { role: "assistant", content: data.reply }]);
+      }
+    } catch {
+      setMessages((prev) => [...prev, { role: "assistant", content: "Sorry, something went wrong. Please try again or email sales@guestbox.tv." }]);
+    } finally {
+      setHandoffSubmitting(false);
+    }
   }
 
   // --- Guided flow helpers ---
@@ -950,7 +1001,8 @@ export function ChatWidget({ checkoutPageId, checkoutContext, embedded = false, 
                   {messages.map((msg, i) => {
                     const isLast = msg.role === "assistant" && i === messages.length - 1 && !sending;
                     const isGuided = guidedStep !== null && guidedStep !== "done";
-                    const quickReplies = isLast && (!isGuided || msg.content.includes("book a demo")) ? getQuickReplies(msg.content, i === 0) : [];
+                    const hideActions = waitingForAgent || showHandoffForm;
+                    const quickReplies = isLast && !hideActions && (!isGuided || msg.content.includes("book a demo")) ? getQuickReplies(msg.content, i === 0) : [];
                     return (
                       <div key={i}>
                         <div className={`flex ${msg.role === "user" ? "justify-end" : "items-start gap-2"}`}>
@@ -995,7 +1047,7 @@ export function ChatWidget({ checkoutPageId, checkoutContext, embedded = false, 
                             )}
                           </div>
                         )}
-                        {isLast && isGuided && renderGuidedButtons()}
+                        {isLast && isGuided && !hideActions && renderGuidedButtons()}
                       </div>
                     );
                   })}
@@ -1003,6 +1055,58 @@ export function ChatWidget({ checkoutPageId, checkoutContext, embedded = false, 
                     <div className="flex justify-start">
                       <div className="rounded-xl bg-zinc-100 px-3 py-2">
                         <Loader2 className="h-4 w-4 animate-spin text-zinc-400" />
+                      </div>
+                    </div>
+                  )}
+                  {showHandoffForm && !waitingForAgent && (
+                    <div className="flex justify-start">
+                      <form onSubmit={handleHandoffSubmit} className="w-full max-w-[85%] space-y-2 rounded-xl bg-slate-800 p-3">
+                        <p className="text-xs font-semibold text-cyan-400">Fill in your details so our team can reach you</p>
+                        <div>
+                          <label className="mb-1 block text-xs font-semibold text-white/70">Your Name</label>
+                          <input
+                            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none"
+                            placeholder="John Doe"
+                            value={handoffForm.name}
+                            onChange={(e) => setHandoffForm((f) => ({ ...f, name: e.target.value }))}
+                            required
+                          />
+                        </div>
+                        <div>
+                          <label className="mb-1 block text-xs font-semibold text-white/70">Phone Number</label>
+                          <input
+                            className="w-full rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none"
+                            placeholder="+1 555-000-1234"
+                            value={handoffForm.phone}
+                            onChange={(e) => setHandoffForm((f) => ({ ...f, phone: e.target.value }))}
+                            required
+                          />
+                        </div>
+                        <div>
+                          <label className="mb-1 block text-xs font-semibold text-white/70">What do you need help with?</label>
+                          <textarea
+                            className="w-full resize-none rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none"
+                            rows={3}
+                            placeholder="Brief reason (optional)"
+                            value={handoffForm.reason}
+                            onChange={(e) => setHandoffForm((f) => ({ ...f, reason: e.target.value }))}
+                          />
+                        </div>
+                        <button
+                          type="submit"
+                          disabled={handoffSubmitting}
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-cyan-700 disabled:opacity-60"
+                        >
+                          {handoffSubmitting ? "Connecting..." : <><Send className="h-4 w-4" /> Connect Me</>}
+                        </button>
+                      </form>
+                    </div>
+                  )}
+                  {waitingForAgent && !sending && (
+                    <div className="ml-8 flex justify-start">
+                      <div className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-900/30 px-3 py-2 text-xs text-cyan-300">
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        A team member will call you within {waitTimeMinutes} min
                       </div>
                     </div>
                   )}
