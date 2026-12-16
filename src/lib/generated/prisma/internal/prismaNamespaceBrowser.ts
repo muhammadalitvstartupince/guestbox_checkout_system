@@ -75,6 +75,7 @@ export const ModelName = {
   ShippingWeightEntry: 'ShippingWeightEntry',
   LiveChatSettings: 'LiveChatSettings',
   AbandonedCheckoutSettings: 'AbandonedCheckoutSettings',
+  SalesSyncSettings: 'SalesSyncSettings',
   InvoiceSlackSettings: 'InvoiceSlackSettings',
   ShippingRateLog: 'ShippingRateLog',
   ChatbotSettings: 'ChatbotSettings',
@@ -343,7 +344,8 @@ export const OrderScalarFieldEnum = {
   zohoPayload: 'zohoPayload',
   zohoResponse: 'zohoResponse',
   createdAt: 'createdAt',
-  abandonedNotifiedAt: 'abandonedNotifiedAt'
+  abandonedNotifiedAt: 'abandonedNotifiedAt',
+  salesSyncedAt: 'salesSyncedAt'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
@@ -498,6 +500,15 @@ export const AbandonedCheckoutSettingsScalarFieldEnum = {
 } as const
 
 export type AbandonedCheckoutSettingsScalarFieldEnum = (typeof AbandonedCheckoutSettingsScalarFieldEnum)[keyof typeof AbandonedCheckoutSettingsScalarFieldEnum]
+
+
+export const SalesSyncSettingsScalarFieldEnum = {
+  id: 'id',
+  enabled: 'enabled',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesSyncSettingsScalarFieldEnum = (typeof SalesSyncSettingsScalarFieldEnum)[keyof typeof SalesSyncSettingsScalarFieldEnum]
 
 
 export const InvoiceSlackSettingsScalarFieldEnum = {

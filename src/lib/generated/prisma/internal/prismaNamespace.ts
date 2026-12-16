@@ -421,6 +421,7 @@ export const ModelName = {
   ShippingWeightEntry: 'ShippingWeightEntry',
   LiveChatSettings: 'LiveChatSettings',
   AbandonedCheckoutSettings: 'AbandonedCheckoutSettings',
+  SalesSyncSettings: 'SalesSyncSettings',
   InvoiceSlackSettings: 'InvoiceSlackSettings',
   ShippingRateLog: 'ShippingRateLog',
   ChatbotSettings: 'ChatbotSettings',
@@ -448,7 +449,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "adminUser" | "skin" | "checkoutPage" | "priceTier" | "billingPlan" | "planTier" | "planTierPrice" | "checkoutPageLog" | "addon" | "checkoutPageAddon" | "promoCode" | "order" | "orderEvent" | "orderNote" | "orderAddon" | "cardAccessAuditLog" | "promotion" | "promotionCheckoutPage" | "emailSettings" | "shippingSettings" | "shippingPackageTier" | "shippingWeightEntry" | "liveChatSettings" | "abandonedCheckoutSettings" | "invoiceSlackSettings" | "shippingRateLog" | "chatbotSettings" | "chatConversation" | "chatMessage" | "invoice" | "invoiceLineItem" | "invoiceEvent" | "oAuthClient" | "mcpApiKey" | "mcpAccessLog" | "adminLoginLog"
+    modelProps: "adminUser" | "skin" | "checkoutPage" | "priceTier" | "billingPlan" | "planTier" | "planTierPrice" | "checkoutPageLog" | "addon" | "checkoutPageAddon" | "promoCode" | "order" | "orderEvent" | "orderNote" | "orderAddon" | "cardAccessAuditLog" | "promotion" | "promotionCheckoutPage" | "emailSettings" | "shippingSettings" | "shippingPackageTier" | "shippingWeightEntry" | "liveChatSettings" | "abandonedCheckoutSettings" | "salesSyncSettings" | "invoiceSlackSettings" | "shippingRateLog" | "chatbotSettings" | "chatConversation" | "chatMessage" | "invoice" | "invoiceLineItem" | "invoiceEvent" | "oAuthClient" | "mcpApiKey" | "mcpAccessLog" | "adminLoginLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2228,6 +2229,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SalesSyncSettings: {
+      payload: Prisma.$SalesSyncSettingsPayload<ExtArgs>
+      fields: Prisma.SalesSyncSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SalesSyncSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSyncSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SalesSyncSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSyncSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.SalesSyncSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSyncSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SalesSyncSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSyncSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.SalesSyncSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSyncSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.SalesSyncSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSyncSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.SalesSyncSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SalesSyncSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSyncSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.SalesSyncSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSyncSettingsPayload>
+        }
+        update: {
+          args: Prisma.SalesSyncSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSyncSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.SalesSyncSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SalesSyncSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SalesSyncSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSyncSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.SalesSyncSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesSyncSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.SalesSyncSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSalesSyncSettings>
+        }
+        groupBy: {
+          args: Prisma.SalesSyncSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesSyncSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SalesSyncSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesSyncSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
     InvoiceSlackSettings: {
       payload: Prisma.$InvoiceSlackSettingsPayload<ExtArgs>
       fields: Prisma.InvoiceSlackSettingsFieldRefs
@@ -3393,7 +3468,8 @@ export const OrderScalarFieldEnum = {
   zohoPayload: 'zohoPayload',
   zohoResponse: 'zohoResponse',
   createdAt: 'createdAt',
-  abandonedNotifiedAt: 'abandonedNotifiedAt'
+  abandonedNotifiedAt: 'abandonedNotifiedAt',
+  salesSyncedAt: 'salesSyncedAt'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
@@ -3548,6 +3624,15 @@ export const AbandonedCheckoutSettingsScalarFieldEnum = {
 } as const
 
 export type AbandonedCheckoutSettingsScalarFieldEnum = (typeof AbandonedCheckoutSettingsScalarFieldEnum)[keyof typeof AbandonedCheckoutSettingsScalarFieldEnum]
+
+
+export const SalesSyncSettingsScalarFieldEnum = {
+  id: 'id',
+  enabled: 'enabled',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesSyncSettingsScalarFieldEnum = (typeof SalesSyncSettingsScalarFieldEnum)[keyof typeof SalesSyncSettingsScalarFieldEnum]
 
 
 export const InvoiceSlackSettingsScalarFieldEnum = {
@@ -4260,6 +4345,7 @@ export type GlobalOmitConfig = {
   shippingWeightEntry?: Prisma.ShippingWeightEntryOmit
   liveChatSettings?: Prisma.LiveChatSettingsOmit
   abandonedCheckoutSettings?: Prisma.AbandonedCheckoutSettingsOmit
+  salesSyncSettings?: Prisma.SalesSyncSettingsOmit
   invoiceSlackSettings?: Prisma.InvoiceSlackSettingsOmit
   shippingRateLog?: Prisma.ShippingRateLogOmit
   chatbotSettings?: Prisma.ChatbotSettingsOmit
