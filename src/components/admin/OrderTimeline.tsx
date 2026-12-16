@@ -15,6 +15,8 @@ const EVENT_META: Record<string, { label: string; tone: "neutral" | "success" | 
   webhook_failed: { label: "Webhook failed", tone: "error" },
   shipping_rate_selected: { label: "Shipping rate selected", tone: "neutral" },
   abandoned_notified: { label: "Abandoned checkout alert sent", tone: "neutral" },
+  sales_synced: { label: "Order sent to sales", tone: "success" },
+  sales_sync_failed: { label: "Sales sync failed", tone: "error" },
 };
 
 const DOT_COLOR: Record<string, string> = {

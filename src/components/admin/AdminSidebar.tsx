@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
-import { LayoutDashboard, ShoppingBag, LayoutTemplate, Puzzle, Tag, Zap, MessageCircle, Mail, Users, Bell, Truck, Bot, MessageSquare, FileText, Receipt, AlertTriangle, Key, Shield, ScrollText } from "lucide-react";
+import { LayoutDashboard, ShoppingBag, LayoutTemplate, Puzzle, Tag, Zap, MessageCircle, Mail, Users, Bell, Truck, Bot, MessageSquare, FileText, Receipt, AlertTriangle, Key, Shield, ScrollText, Send } from "lucide-react";
 
 interface NavItem {
   href: string;
@@ -145,6 +145,14 @@ const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
         icon: Bot,
         iconBg: "bg-violet-50 dark:bg-violet-500/10",
         iconColor: "text-violet-600 dark:text-violet-400",
+        adminOnly: true,
+      },
+      {
+        href: "/admin/settings/sales-sync",
+        label: "Sales Sync",
+        icon: Send,
+        iconBg: "bg-lime-50 dark:bg-lime-500/10",
+        iconColor: "text-lime-600 dark:text-lime-400",
         adminOnly: true,
       },
     ],

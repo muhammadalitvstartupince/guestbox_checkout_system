@@ -513,6 +513,7 @@ model Order {
   chatConversations   ChatConversation[]
 
   abandonedNotifiedAt DateTime? @map("abandoned_notified_at")
+  salesSyncedAt       DateTime? @map("sales_synced_at")
 
   notes            OrderNote[]
 
@@ -694,6 +695,14 @@ model AbandonedCheckoutSettings {
   updatedAt       DateTime @updatedAt @map("updated_at")
 
   @@map("abandoned_checkout_settings")
+}
+
+model SalesSyncSettings {
+  id        String   @id @default(uuid()) @db.Uuid
+  enabled   Boolean  @default(false)
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("sales_sync_settings")
 }
 
 model InvoiceSlackSettings {

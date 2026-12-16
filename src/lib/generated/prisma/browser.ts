@@ -138,6 +138,11 @@ export type LiveChatSettings = Prisma.LiveChatSettingsModel
  */
 export type AbandonedCheckoutSettings = Prisma.AbandonedCheckoutSettingsModel
 /**
+ * Model SalesSyncSettings
+ * 
+ */
+export type SalesSyncSettings = Prisma.SalesSyncSettingsModel
+/**
  * Model InvoiceSlackSettings
  * 
  */

@@ -22,7 +22,9 @@ export type OrderEventType =
   | "webhook_sent"
   | "webhook_failed"
   | "shipping_rate_selected"
-  | "abandoned_notified";
+  | "abandoned_notified"
+  | "sales_synced"
+  | "sales_sync_failed";
 
 /**
  * Records a timeline entry. Never throws — a logging failure must not be

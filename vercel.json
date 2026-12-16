@@ -11,6 +11,10 @@
     {
       "path": "/api/cron/invoice-paid-slack",
       "schedule": "*/2 * * * *"
+    },
+    {
+      "path": "/api/cron/sync-paid-orders",
+      "schedule": "*/5 * * * *"
     }
   ]
 }
