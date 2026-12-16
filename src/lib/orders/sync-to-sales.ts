@@ -29,7 +29,7 @@ async function postOrder(order: Order, token: string): Promise<{ ok: boolean; me
       name: `${order.firstName} ${order.lastName}`,
       email: order.email,
       phone: order.phone,
-      amount: order.amountCents / 100,
+      amount: (order.amountCents ?? 0) / 100,
       qty: order.quantity,
       ordered_at: order.createdAt.toISOString(),
     }),
