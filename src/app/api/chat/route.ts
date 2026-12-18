@@ -76,7 +76,7 @@ const TOOLS: Anthropic.Tool[] = [
   },
   {
     name: "search_help_center",
-    description: "Search the GuestBox Help Center for articles about a topic. Use when a customer asks a product question you're not sure about.",
+    description: "Search the GuestBox Help Center for articles about a topic. ONLY use this when the answer is NOT already in your system prompt (KEY FACTS, PRICING RULES, etc.). Do NOT search for Hostaway, cancellation, Netflix, shipping, or money-back guarantee — those are already answered in your instructions.",
     input_schema: {
       type: "object" as const,
       properties: {

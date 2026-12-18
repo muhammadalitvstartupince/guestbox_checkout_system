@@ -183,8 +183,8 @@ function formatMessage(text: string) {
   }
 
   function parseInline(str: string): React.ReactNode {
-    // Handle **bold**, [text](url) links, and bare video URLs
-    const parts = str.split(/(\*\*.*?\*\*|\[.*?\]\(.*?\)|https?:\/\/\S+\.mp4\b)/g);
+    // Handle **bold**, [text](url) links, bare URLs
+    const parts = str.split(/(\*\*.*?\*\*|\[.*?\]\(.*?\)|https?:\/\/\S+)/g);
     if (parts.length === 1) return str;
     return parts.map((part, i) => {
       const boldMatch = part.match(/^\*\*(.*?)\*\*$/);
@@ -195,8 +195,11 @@ function formatMessage(text: string) {
         if (/\.mp4$/i.test(linkMatch[2])) return <video key={i} src={linkMatch[2]} controls playsInline className="mt-2 w-full rounded-lg" />;
         return <a key={i} href={linkMatch[2]} target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-600 underline hover:text-cyan-700">{linkMatch[1]}</a>;
       }
-      // Bare .mp4 URL
-      if (/^https?:\/\/\S+\.mp4$/i.test(part)) return <video key={i} src={part} controls playsInline className="mt-2 w-full rounded-lg" />;
+      // Bare URL
+      if (/^https?:\/\/\S+$/i.test(part)) {
+        if (/\.mp4$/i.test(part)) return <video key={i} src={part} controls playsInline className="mt-2 w-full rounded-lg" />;
+        return <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-600 underline hover:text-cyan-700">{part}</a>;
+      }
       return part;
     });
   }
