@@ -188,7 +188,7 @@ function formatMessage(text: string) {
     if (parts.length === 1) return str;
     return parts.map((part, i) => {
       const boldMatch = part.match(/^\*\*(.*?)\*\*$/);
-      if (boldMatch) return <strong key={i}>{boldMatch[1]}</strong>;
+      if (boldMatch) return <strong key={i}>{parseInline(boldMatch[1])}</strong>;
       const linkMatch = part.match(/^\[(.*?)\]\((.*?)\)$/);
       if (linkMatch) {
         // Render video links as inline player
