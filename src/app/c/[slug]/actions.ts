@@ -500,7 +500,7 @@ export async function completeCheckout(
         { OR: [{ endsAt: null }, { endsAt: { gte: now } }] },
       ],
     },
-    include: { priceTier: true, promoCode: { select: { id: true, discountType: true, discountValue: true } } },
+    include: { priceTier: true, promoCode: { select: { id: true, code: true, discountType: true, discountValue: true } } },
   });
 
   // Resolve pricing: autoApply ON = min(promo, tier), OFF = locked promo price
@@ -639,8 +639,9 @@ export async function completeCheckout(
   const selectedAddons = pageAddons.filter((a) => data.addonIds.includes(a.id) && validAddonIds.has(a.id));
 
   let promo: PromoInfo | null = null;
-  // Validate promo code — but during a promotion the discount is baked into the base price
-  if (data.promoCode) {
+  // Validate promo code — skip if it's the same code the active promotion already baked into the base price
+  const promoAlreadyApplied = activePromo && data.promoCode && data.promoCode.trim().toUpperCase() === activePromo.promoCode.code.toUpperCase();
+  if (data.promoCode && !promoAlreadyApplied) {
     const promoResult = await validatePromoCode(checkoutPage.id, data.promoCode);
     if (!promoResult.valid) {
       return {
